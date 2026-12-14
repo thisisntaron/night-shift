@@ -60,6 +60,9 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   air parry with the new smear, hurt, dead on the ground after a run. He faces his steering direction.
   His parry zone is still the old one (sized from smear_basic, reaches further below him than the new smear shows).
   All other arcade art (enemies, platforms, smear_basic as zone size, shop sword stats) is old and gets redone later.
+  Arcade tilt fallback (Dec 14 2026): it used to wait forever on "Waiting for the sensor..." when the browser says tilt
+  exists but never sends data (desktop Chrome on a Mac does this). Now if the sensor is silent for 1 s, or tilt is denied
+  or unsupported, or he presses an arrow key or Up, arcade drops tilt and uses tap plus arrow keys. iPhone still asks first.
 
 ## Target hardware (changed Dec 2026)
 - Main target: Retroid Pocket Duo Lite Plus (Android dual screen clamshell). Aaron has ordered it, not yet arrived.

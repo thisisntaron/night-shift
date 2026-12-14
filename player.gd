@@ -44,6 +44,8 @@ var timer := 0.0
 var base_color := Color.WHITE
 var tilt = null           # the browser's window.ptmTilt object, or null when not in a browser
 var tilt_zero := 0.0      # the lean angle that counts as level
+var sensor_wait := 0.0    # how long tilt has been allowed with no sensor data yet
+const SENSOR_GIVE_UP := 1.0   # seconds of silence before we decide this device has no tilt sensor
 var just_launched := false
 var hearts := 3
 var start_y := 0.0        # his height on the ground, to measure the climb from
@@ -276,7 +278,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0.0
 		if run == Run.WAITING:
-			_waiting(tapped)
+			_waiting(tapped, delta)
 
 	move_and_slide()
 	_update_pose()
@@ -312,14 +314,28 @@ func _get_steer() -> float:
 	return clampf(lean / max_tilt, -1.0, 1.0)
 
 # On a phone, wait until tilt is allowed and the sensor is sending data.
-func _controls_ready() -> bool:
+# If there is no usable sensor (a laptop, a denied permission, or a sensor that never sends data),
+# drop tilt and fall back to tap and arrow keys, so the game can never get stuck here.
+func _controls_ready(delta: float) -> bool:
 	if tilt == null:
 		return true
-	return str(tilt.state) == "granted" and int(tilt.count) > 0
+	var st := str(tilt.state)
+	if st == "granted" and int(tilt.count) > 0:
+		return true
+	var keys_used := Input.is_action_pressed("ui_left") or Input.is_action_pressed("ui_right") \
+		or Input.is_action_just_pressed("launch")
+	if st == "granted":
+		sensor_wait += delta
+	else:
+		keys_used = false   # on an iPhone the first tap only asks for tilt permission
+	if keys_used or st == "unsupported" or st == "denied" or st == "error" or sensor_wait >= SENSOR_GIVE_UP:
+		tilt = null
+		return true
+	return false
 
 # On the ground before the launch: run the meter, and a tap stops it. Without a meter, a tap launches.
-func _waiting(tapped: bool) -> void:
-	if not _controls_ready():
+func _waiting(tapped: bool, delta: float) -> void:
+	if not _controls_ready(delta):
 		return
 	if not use_meter:
 		if tapped:
