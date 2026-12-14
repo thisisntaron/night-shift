@@ -19,7 +19,12 @@ extends Node2D
 # (air parry with the ball below his middle) just pops it in place and launches him. An air parry of a
 # ball launches him like any other air parry. The ball hurts him if it touches him unparried.
 #
-# Picker (Dec 12 2026): tabs along the top (HERO, BALLOON, CRITTER, BIRD, PLANT). An enemy tab clears
+# Hop frogs (Dec 14 2026): frogs on the ground that rest, crouch (wind up), then hop at him. On the way
+# up the frog is blue and touching it hurts. Past the top of the hop it turns PINK: that is its attack,
+# and the only time it can be parried (ground or air). A parry hurts it and it pops; an air parry
+# launches him as usual. A pink frog that lands on him unparried hurts him.
+#
+# Picker (Dec 12 2026): tabs along the top (HERO, BALLOON, CRITTER, BIRD, PLANT, FROG). An enemy tab clears
 # the room, spawns only that kind, and shows only its tuners. HERO shows the hero's tuners and keeps
 # whatever enemy is in the room. It starts on HERO with the balloon ladder.
 #
@@ -83,6 +88,13 @@ const BODY := Rect2(-9.0, -30.0, 18.0, 30.0)
 @export var plant_range := 260.0      # only shoots while he is within this many pixels sideways
 @export var shot_speed := 120.0       # pixels per second of the plant's ball
 @export var reflect_speed := 1.6      # a parried ball flies back this many times faster
+# Hop frog numbers (rest, wind up and hop height are tunable live).
+@export var frog_rest := 1.2          # seconds of idle on the ground between hops
+@export var frog_windup := 0.5        # seconds on the ready (crouch) frame before it hops
+@export var frog_hop := 72.0          # how high its hop goes, in pixels
+@export var frog_reach := 120.0       # longest hop sideways; it aims to land where he stood at takeoff
+@export var frog_range := 220.0       # only hops while he is within this many pixels sideways
+@export var frog_gravity := 600.0     # pixels per second, per second (same up and down)
 @export var critter_speed := 70.0     # pixels per second a critter walks
 @export var bird_speed := 90.0        # pixels per second a bird flies
 @export var balloon_gap := 130.0      # height between balloons on the ladder
@@ -126,6 +138,10 @@ var enemies: Array = []     # each: {node, kind, half (hit box half size), vel, 
 var spawn_timer := 1.0
 var plants: Array = []      # each: {node, state, timer, alive, dying, respawn}
 var shots: Array = []       # each: {node, vel, reflected, owner (the plant that shot it)}
+var frogs: Array = []       # each: {node, state, timer, vel, alive, dying, respawn}
+var frog_rest_label: Label
+var frog_windup_label: Label
+var frog_hop_label: Label
 var shot_label: Label
 var rest_label: Label
 var charge_label: Label
@@ -134,7 +150,7 @@ var bird_label: Label
 var gap_label: Label
 # The picker along the top. "view" is the tab that is open (its tuners show). "spawn" is the one
 # enemy kind in the room; picking an enemy tab spawns only that kind, picking HERO keeps it.
-const TABS := ["hero", "balloon", "critter", "bird", "plant"]
+const TABS := ["hero", "balloon", "critter", "bird", "plant", "frog"]
 var view := "hero"
 var spawn := "balloon"
 var tab_buttons := {}       # tab name -> Button
@@ -285,12 +301,14 @@ func _build_hud() -> void:
 	stats_label = _label(Vector2(130.0, 8.0), Vector2(186.0, 22.0), root)
 
 	# the picker: one tab per sprite
-	var names := {"hero": "HERO", "balloon": "BALLOON", "critter": "CRITTER", "bird": "BIRD", "plant": "PLANT"}
-	var widths := {"hero": 50.0, "balloon": 70.0, "critter": 70.0, "bird": 50.0, "plant": 60.0}
+	var names := {"hero": "HERO", "balloon": "BALLOON", "critter": "CRITTER", "bird": "BIRD", "plant": "PLANT", "frog": "FROG"}
+	var widths := {"hero": 42.0, "balloon": 58.0, "critter": 58.0, "bird": 40.0, "plant": 46.0, "frog": 44.0}
 	var tx := 6.0
 	for t in TABS:
 		var b := _button(names[t], Vector2(tx, 36.0), Vector2(widths[t], 24.0), root)
 		b.add_theme_font_size_override("font_size", 8)
+		# set the size again: the button grew to fit its text at the big default font before the override
+		b.size = Vector2(widths[t], 24.0)
 		b.pressed.connect(_pick_tab.bind(t))
 		tab_buttons[t] = b
 		tab_rows[t] = []
@@ -314,6 +332,9 @@ func _build_hud() -> void:
 		["plant", "shot", func(d): _change_shot(d * 20.0)],
 		["plant", "rest", func(d): _change_rest(d * 0.2)],
 		["plant", "charge", func(d): _change_charge(d * 0.1)],
+		["frog", "frog_rest", func(d): _change_frog_rest(d * 0.2)],
+		["frog", "frog_windup", func(d): _change_frog_windup(d * 0.1)],
+		["frog", "frog_hop", func(d): _change_frog_hop(d * 8.0)],
 	]
 	var next_y := {}
 	for r in rows:
@@ -340,6 +361,9 @@ func _build_hud() -> void:
 			"shot": shot_label = lab
 			"rest": rest_label = lab
 			"charge": charge_label = lab
+			"frog_rest": frog_rest_label = lab
+			"frog_windup": frog_windup_label = lab
+			"frog_hop": frog_hop_label = lab
 			"gap": gap_label = lab
 			"critter": critter_label = lab
 			"bird": bird_label = lab
@@ -458,9 +482,13 @@ func _set_spawn(kind: String) -> void:
 	for b in shots:
 		(b["node"] as Node).queue_free()
 	shots.clear()
+	for f in frogs:
+		(f["node"] as Node).queue_free()
+	frogs.clear()
 	match kind:
 		"balloon": _build_balloons()
 		"plant": _build_plants()
+		"frog": _build_frogs()
 		_: spawn_timer = 0.3   # critters and birds start walking in soon
 
 
@@ -496,6 +524,21 @@ func _change_charge(amount: float) -> void:
 	_refresh_labels()
 
 
+func _change_frog_rest(amount: float) -> void:
+	frog_rest = clampf(snappedf(frog_rest + amount, 0.1), 0.2, 5.0)
+	_refresh_labels()
+
+
+func _change_frog_windup(amount: float) -> void:
+	frog_windup = clampf(snappedf(frog_windup + amount, 0.1), 0.1, 2.0)
+	_refresh_labels()
+
+
+func _change_frog_hop(amount: float) -> void:
+	frog_hop = clampf(frog_hop + amount, 16.0, 200.0)
+	_refresh_labels()
+
+
 func _refresh_labels() -> void:
 	speed_label.text = "Run speed: %d" % int(run_speed)
 	frame_label.text = "Frame time: %.2f s" % frame_time
@@ -509,6 +552,9 @@ func _refresh_labels() -> void:
 	shot_label.text = "Plant shot: %d px/s" % int(shot_speed)
 	rest_label.text = "Plant rest: %.1f s" % plant_rest
 	charge_label.text = "Plant wind up: %.1f s" % plant_charge
+	frog_rest_label.text = "Frog rest: %.1f s" % frog_rest
+	frog_windup_label.text = "Frog wind up: %.1f s" % frog_windup
+	frog_hop_label.text = "Frog hop: %d px" % int(frog_hop)
 	gap_label.text = "Balloon gap: %d px" % int(balloon_gap)
 	critter_label.text = "Critter speed: %d" % int(critter_speed)
 	bird_label.text = "Bird speed: %d" % int(bird_speed)
@@ -819,6 +865,7 @@ func _physics_process(delta: float) -> void:
 	_update_enemies(delta)
 	_update_plants(delta)
 	_update_shots(delta)
+	_update_frogs(delta)
 	hurt_timer = maxf(hurt_timer - delta, 0.0)
 	hero.visible = hurt_timer <= 0.0 or int(hurt_timer * 20.0) % 2 == 0
 	_animate(delta)
@@ -872,6 +919,10 @@ func _draw_boxes() -> void:
 			debug.draw_rect(_enemy_rect(p), Color(1, 0.4, 0.4, 0.8), false, 1.0)
 	for b in shots:
 		debug.draw_rect(_enemy_rect(b), Color(1, 1, 0, 0.9), false, 1.0)
+	for f in frogs:
+		if f["alive"]:
+			# yellow while pink (parryable), red otherwise
+			debug.draw_rect(_enemy_rect(f), Color(1, 1, 0, 0.9) if _frog_pink(f) else Color(1, 0.4, 0.4, 0.8), false, 1.0)
 
 
 # ---------- plant shooters (Aaron's 32x32 art, drawn at 1x)
@@ -1035,4 +1086,127 @@ func _hurt_by(from: Vector2) -> void:
 	prejump_timer = 0.0
 	hopping = false
 	feet_y = minf(feet_y, GROUND_Y - 0.01)
+	_refresh_labels()
+
+
+# ---------- hop frogs (Aaron's 32x32 art, drawn at 1x)
+
+# art/frog_hop.png: 5 frames, 32x32. The art faces LEFT. (art/frog.png is the old 16x16 arcade frog.)
+const FROG_IDLE := 0
+const FROG_READY := 1         # the wind up: crouched, about to hop
+const FROG_JUMP := 2          # rising part of the hop (blue, not parryable)
+const FROG_PINK := 3          # falling part of the hop: the attack, the only parry window
+const FROG_HURT := 4          # parried; shows for a moment, then it pops
+const FROG_HURT_TIME := 0.5
+const FROG_RESPAWN := 3.0
+const FROG_HALF := Vector2(11.0, 11.0)   # hitbox half size, a bit smaller than the art
+enum Frog { REST, READY, HOP }
+
+
+func _build_frogs() -> void:
+	for x in [460.0, 900.0]:
+		var s := Sprite2D.new()
+		s.texture = load("res://art/frog_hop.png")
+		s.hframes = 5
+		s.position = Vector2(x, GROUND_Y - 16.0)   # feet on the ground
+		add_child(s)
+		frogs.append({"node": s, "half": FROG_HALF, "art": 1.0, "state": Frog.REST,
+			"timer": randf_range(0.5, frog_rest), "vel": Vector2.ZERO, "alive": true, "dying": 0.0, "respawn": 0.0})
+
+
+# True while the frog is in the pink (parryable) part of its hop: in the air and coming down.
+func _frog_pink(f: Dictionary) -> bool:
+	return f["alive"] and f["state"] == Frog.HOP and (f["vel"] as Vector2).y >= 0.0
+
+
+# Starts a hop aimed at where he stands now. The hop always reaches frog_hop pixels high, and its
+# sideways speed is picked so it comes down on his spot (no farther than frog_reach).
+func _frog_takeoff(f: Dictionary) -> void:
+	var n: Sprite2D = f["node"]
+	var up := sqrt(2.0 * frog_gravity * frog_hop)
+	var air_time := 2.0 * up / frog_gravity
+	var dx := clampf(hero.position.x - n.position.x, -frog_reach, frog_reach)
+	f["vel"] = Vector2(dx / air_time, -up)
+	f["state"] = Frog.HOP
+
+
+func _update_frogs(delta: float) -> void:
+	var body := _body_rect()
+	var floor_y := GROUND_Y - 16.0   # the frog's center when it sits on the ground
+	for f in frogs:
+		var n: Sprite2D = f["node"]
+		if not f["alive"]:
+			if f["dying"] > 0.0:
+				# knocked back on the hurt frame, then it pops
+				f["dying"] -= delta
+				f["vel"].y += frog_gravity * delta
+				n.position += (f["vel"] as Vector2) * delta
+				if n.position.y >= floor_y:
+					n.position.y = floor_y
+					f["vel"] = Vector2.ZERO
+				if f["dying"] <= 0.0:
+					n.visible = false
+					Burst.spawn(self, n.position, [Palette.TEAL, Palette.DEEP, Palette.WHITE], 10, 110.0 * Metrics.K)
+					f["respawn"] = FROG_RESPAWN
+			else:
+				f["respawn"] -= delta
+				if f["respawn"] <= 0.0:
+					f["alive"] = true
+					f["state"] = Frog.REST
+					f["timer"] = frog_rest
+					n.visible = true
+					n.frame = FROG_IDLE
+			continue
+		match f["state"]:
+			Frog.REST:
+				# it turns to face him only while resting, like the plant
+				n.flip_h = hero.position.x > n.position.x
+				n.frame = FROG_IDLE
+				f["timer"] -= delta
+				if f["timer"] <= 0.0:
+					if absf(hero.position.x - n.position.x) <= frog_range:
+						f["state"] = Frog.READY
+						f["timer"] = frog_windup
+					else:
+						f["timer"] = 0.2   # he is too far; look again soon
+			Frog.READY:
+				n.frame = FROG_READY
+				f["timer"] -= delta
+				if f["timer"] <= 0.0:
+					_frog_takeoff(f)
+			Frog.HOP:
+				f["vel"].y += frog_gravity * delta
+				n.position += (f["vel"] as Vector2) * delta
+				n.position.x = clampf(n.position.x, 16.0, WORLD_WIDTH - 16.0)
+				n.frame = FROG_PINK if _frog_pink(f) else FROG_JUMP
+				if n.position.y >= floor_y:
+					n.position.y = floor_y
+					f["vel"] = Vector2.ZERO
+					f["state"] = Frog.REST
+					f["timer"] = frog_rest
+					n.frame = FROG_IDLE
+		var rect := _enemy_rect(f)
+		if _frog_pink(f) and state == State.PARRY and _zone_rect().intersects(rect):
+			_parry_frog(f)
+		elif hurt_timer <= 0.0 and body.intersects(rect):
+			# any touch outside the pink window hurts him; so does a pink frog he did not parry
+			_hurt_by(n.position)
+
+
+func _parry_frog(f: Dictionary) -> void:
+	var n: Sprite2D = f["node"]
+	var perfect := _parry_is_perfect()
+	if not _grounded():
+		velocity.y = minf(velocity.y, -parry_boost * sqrt(jump_height))
+		hopping = false
+	parries += 1
+	if perfect:
+		perfects += 1
+	f["alive"] = false
+	f["dying"] = FROG_HURT_TIME
+	n.frame = FROG_HURT
+	# knocked away from him, with a little pop up
+	var away := signf(n.position.x - hero.position.x)
+	f["vel"] = Vector2((away if away != 0.0 else facing) * 80.0, -120.0)
+	Burst.spawn(self, n.position, [Palette.PINK, Palette.WHITE, Palette.ICE] if perfect else [Palette.PINK, Palette.WHITE], 10 if perfect else 6, 110.0 * Metrics.K if perfect else 70.0 * Metrics.K)
 	_refresh_labels()

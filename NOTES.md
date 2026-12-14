@@ -29,7 +29,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   Only an AIR parry launches him; a ground parry defeats without launching. The parry hit test is still the old one
   (parry anything in the box, in the air only things below his feet) until enemies get wind ups.
   Every hero frame except dead is wired (no death yet, on purpose while testing).
-- Sprite checker PICKER (Dec 12 2026, Aaron's ask, to cut clutter): tabs HERO, BALLOON, CRITTER, BIRD, PLANT along the top.
+- Sprite checker PICKER (Dec 12 2026, Aaron's ask, to cut clutter): tabs HERO, BALLOON, CRITTER, BIRD, PLANT, FROG along the top.
   An enemy tab clears the room, spawns only that kind, and shows only its tuners. HERO shows the hero tuners and keeps
   whatever enemy is in the room. Starts on HERO with the balloon ladder. New tuners: balloon gap, critter speed, bird speed.
 - First new-rules enemy (Dec 12 2026): the PLANT SHOOTER, in the sprite checker only (PLANT tab; two plants on the ground at x 460 and 900).
@@ -43,6 +43,15 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   Aaron: the flat ground shot is fine for a starter enemy (no aiming).
   Bounce (Dec 14 2026, Aaron): an air parry with the ball below his middle (ball center lower than 16 px above his feet)
   pops the ball in place and launches him; it does not fly back and the plant survives. Side air parries and ground parries still reflect.
+- Second new-rules enemy (Dec 14 2026): the HOP FROG, sprite checker only (FROG tab; two frogs on the ground at x 460 and 900).
+  Art: art/frog_hop.png (Aaron's, 5 frames 32x32, faces left: idle, ready, jumping, parriable (PINK), damaged).
+  art/frog.png is still the OLD 16x16 arcade frog, do not overwrite it. Hitbox 22x22.
+  Cycle (Claude's guess, Aaron can change it): rest 1.2 s (idle, turns to face him), ready 0.5 s (wind up), then a hop
+  72 px high aimed at where he stood at takeoff (max 120 px sideways, gravity 600 px/s2). Only hops when he is within 220 px.
+  Rising half of the hop = jumping frame (blue, touching it hurts). Falling half = PINK frame, the only parry window.
+  Parry it then (ground or air, any side) and it shows the damaged frame, gets knocked back, pops after 0.5 s, comes back after 3 s.
+  An air parry launches him as usual. Touching it any other time, or a pink frog landing on him unparried, hurts him.
+  Tuners: frog rest, frog wind up, frog hop height.
 - Hero art (Dec 12 2026): new 32x32 body sheet with the sword as its own layer (see Numbers). Pink skin is fine (Aaron decided).
 - ARCADE MODE (decided Dec 12 2026): the original endless mode (main.tscn, enemies, zones, upgrades, shop, cheats)
   stays as a just-for-fun arcade mode with the OLD rules (jump only by parrying, perfect parry boost, old gravity).
@@ -69,7 +78,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   no em or en dashes, emoticons are fine outside school and work.
 
 ## Deploying
-- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=63).
+- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=64).
   The Godot project and the web export both live at the repo root. Export web to a temp dir, then copy ONLY index.pck into
   the repo (Aaron's custom index.html, index.js, index.wasm with the tilt shell stay as they are). Commit source plus pck, push.
 - Android: .github/workflows/build-android.yml builds a debug signed APK on every push that changes game files and
@@ -103,7 +112,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
 - Home screen: menu.gd (title, shop, cheats, TESTS pages built in code). TESTS is a list of name and scene pairs, one line per test.
 - Sprite checker: sprite_checker.gd and .tscn. Hero run and parry-jump test room with critters, birds and a balloon ladder.
   Live tuners, per picker tab: HERO (run speed, frame time, parry window, parry launch, air control, jump height, pre jump,
-  land squash, fall weight), BALLOON (gap), CRITTER (speed), BIRD (speed), PLANT (shot speed, rest, wind up). BOXES button shows hitboxes.
+  land squash, fall weight), BALLOON (gap), CRITTER (speed), BIRD (speed), PLANT (shot speed, rest, wind up), FROG (rest, wind up, hop). BOXES button shows hitboxes.
   Aaron's chosen values so far: run speed 150, frame time 0.15 (set as defaults).
 - Real game: main.tscn, player.gd, enemy.gd (10 kinds), spawner.gd, zones.gd, upgrades.gd, cheats.gd (godmode and END button).
 - Tests: no formal suite for Godot. Headless scripts under /tmp (may be gone), run with `--headless -s script.gd`.
@@ -117,7 +126,8 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
 ## Open questions and ideas
 - What is the ground parry for, beyond defeating enemies? (No launch on the ground.) Brainstorm later.
 - Parry numbers: wind up length per enemy, parry window, whiff recovery time.
-- Enemies all need remaking with wind up and attack frames in the parry color. Plant shooter is the first (done).
+- Enemies all need remaking with wind up and attack frames in the parry color. Plant shooter and hop frog done.
+- Frog: is the whole falling half the right parry window, or should it be shorter (only the last bit before landing)? Ask Aaron after he plays it.
 - Pick final numbers once Aaron finishes tuning: jump height, pre jump, land squash, parry launch, air control.
 - Full jump airtime is now mostly the rise (0.63 s). If it still feels floaty, raise rise gravity and jump speed together.
 - Controls for the Retroid: D-pad, hall sticks, face buttons, shoulders. Not yet mapped.
