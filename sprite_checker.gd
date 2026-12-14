@@ -971,7 +971,8 @@ func _fire(p: Dictionary) -> void:
 	s.z_index = 2
 	add_child(s)
 	# straight out along the ground: jump over it, or parry it
-	shots.append({"node": s, "half": Vector2(6.0, 6.0), "art": 1.0, "vel": Vector2(dir * shot_speed, 0.0),
+	# hitbox 6x6, a bit smaller than the 8x8 ball
+	shots.append({"node": s, "half": Vector2(3.0, 3.0), "art": 1.0, "vel": Vector2(dir * shot_speed, 0.0),
 		"reflected": false, "owner": p})
 
 
