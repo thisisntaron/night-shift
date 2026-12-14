@@ -48,7 +48,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   art/frog.png is still the OLD 16x16 arcade frog, do not overwrite it. Hitbox 22x22.
   Cycle (Claude's guess, Aaron can change it): rest 1.2 s (idle, turns to face him), ready 0.5 s (wind up), then a hop
   72 px high aimed at where he stood at takeoff (max 120 px sideways, gravity 600 px/s2). Only hops when he is within 220 px.
-  Rising half of the hop = jumping frame (blue, touching it hurts). Falling half = PINK frame, the only parry window.
+  The WHOLE hop, up and down, shows the PINK frame and is the parry window (Aaron, Dec 14 2026). The blue jumping frame is unused for now.
   Parry it then (ground or air, any side) and it shows the damaged frame, gets knocked back, pops after 0.5 s, comes back after 3 s.
   An air parry launches him as usual. Touching it any other time, or a pink frog landing on him unparried, hurts him.
   Tuners: frog rest, frog wind up, frog hop height.
@@ -78,7 +78,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   no em or en dashes, emoticons are fine outside school and work.
 
 ## Deploying
-- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=64).
+- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=65).
   The Godot project and the web export both live at the repo root. Export web to a temp dir, then copy ONLY index.pck into
   the repo (Aaron's custom index.html, index.js, index.wasm with the tilt shell stay as they are). Commit source plus pck, push.
 - Android: .github/workflows/build-android.yml builds a debug signed APK on every push that changes game files and
@@ -127,7 +127,6 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
 - What is the ground parry for, beyond defeating enemies? (No launch on the ground.) Brainstorm later.
 - Parry numbers: wind up length per enemy, parry window, whiff recovery time.
 - Enemies all need remaking with wind up and attack frames in the parry color. Plant shooter and hop frog done.
-- Frog: is the whole falling half the right parry window, or should it be shorter (only the last bit before landing)? Ask Aaron after he plays it.
 - Pick final numbers once Aaron finishes tuning: jump height, pre jump, land squash, parry launch, air control.
 - Full jump airtime is now mostly the rise (0.63 s). If it still feels floaty, raise rise gravity and jump speed together.
 - Controls for the Retroid: D-pad, hall sticks, face buttons, shoulders. Not yet mapped.

@@ -19,9 +19,8 @@ extends Node2D
 # (air parry with the ball below his middle) just pops it in place and launches him. An air parry of a
 # ball launches him like any other air parry. The ball hurts him if it touches him unparried.
 #
-# Hop frogs (Dec 14 2026): frogs on the ground that rest, crouch (wind up), then hop at him. On the way
-# up the frog is blue and touching it hurts. Past the top of the hop it turns PINK: that is its attack,
-# and the only time it can be parried (ground or air). A parry hurts it and it pops; an air parry
+# Hop frogs (Dec 14 2026): frogs on the ground that rest, crouch (wind up), then hop at him. The whole
+# hop (up and down) is PINK: that is its attack, and the only time it can be parried (ground or air). A parry hurts it and it pops; an air parry
 # launches him as usual. A pink frog that lands on him unparried hurts him.
 #
 # Picker (Dec 12 2026): tabs along the top (HERO, BALLOON, CRITTER, BIRD, PLANT, FROG). An enemy tab clears
@@ -1094,8 +1093,8 @@ func _hurt_by(from: Vector2) -> void:
 # art/frog_hop.png: 5 frames, 32x32. The art faces LEFT. (art/frog.png is the old 16x16 arcade frog.)
 const FROG_IDLE := 0
 const FROG_READY := 1         # the wind up: crouched, about to hop
-const FROG_JUMP := 2          # rising part of the hop (blue, not parryable)
-const FROG_PINK := 3          # falling part of the hop: the attack, the only parry window
+const FROG_JUMP := 2          # blue jumping frame; not used now (Aaron, Dec 14: pink for the whole hop)
+const FROG_PINK := 3          # the whole hop: the attack, the only parry window
 const FROG_HURT := 4          # parried; shows for a moment, then it pops
 const FROG_HURT_TIME := 0.5
 const FROG_RESPAWN := 3.0
@@ -1114,9 +1113,9 @@ func _build_frogs() -> void:
 			"timer": randf_range(0.5, frog_rest), "vel": Vector2.ZERO, "alive": true, "dying": 0.0, "respawn": 0.0})
 
 
-# True while the frog is in the pink (parryable) part of its hop: in the air and coming down.
+# True while the frog is pink (parryable): the whole time it is in the air.
 func _frog_pink(f: Dictionary) -> bool:
-	return f["alive"] and f["state"] == Frog.HOP and (f["vel"] as Vector2).y >= 0.0
+	return f["alive"] and f["state"] == Frog.HOP
 
 
 # Starts a hop aimed at where he stands now. The hop always reaches frog_hop pixels high, and its
