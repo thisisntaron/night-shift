@@ -41,6 +41,8 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   plant 1.6x faster; that beats it (hurt frame 0.5 s, then pops, grows back after 3 s). Air parry of a ball launches
   like any air parry. An unparried ball hurts him. Tuners: plant shot speed, plant rest, plant wind up.
   Aaron: the flat ground shot is fine for a starter enemy (no aiming).
+  Bounce (Dec 14 2026, Aaron): an air parry with the ball below his middle (ball center lower than 16 px above his feet)
+  pops the ball in place and launches him; it does not fly back and the plant survives. Side air parries and ground parries still reflect.
 - Hero art (Dec 12 2026): new 32x32 body sheet with the sword as its own layer (see Numbers). Pink skin is fine (Aaron decided).
 - ARCADE MODE (decided Dec 12 2026): the original endless mode (main.tscn, enemies, zones, upgrades, shop, cheats)
   stays as a just-for-fun arcade mode with the OLD rules (jump only by parrying, perfect parry boost, old gravity).
@@ -67,7 +69,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
   no em or en dashes, emoticons are fine outside school and work.
 
 ## Deploying
-- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=61).
+- Web: GitHub Pages, https://thisisntaron.github.io/parry-the-moon/ . Cache bust with ?v=N (last told: ?v=62).
   The Godot project and the web export both live at the repo root. Export web to a temp dir, then copy ONLY index.pck into
   the repo (Aaron's custom index.html, index.js, index.wasm with the tilt shell stay as they are). Commit source plus pck, push.
 - Android: .github/workflows/build-android.yml builds a debug signed APK on every push that changes game files and
@@ -114,6 +116,7 @@ parries everything. Aaron draws all the art himself on an iPad (12 color palette
 
 ## Open questions and ideas
 - What is the ground parry for, beyond defeating enemies? (No launch on the ground.) Brainstorm later.
+- Plant ball (16x16) feels big. Aaron deciding: redraw smaller (recommended) or scale in code.
 - Parry numbers: wind up length per enemy, parry window, whiff recovery time.
 - Enemies all need remaking with wind up and attack frames in the parry color. Plant shooter is the first (done).
 - Pick final numbers once Aaron finishes tuning: jump height, pre jump, land squash, parry launch, air control.

@@ -15,7 +15,8 @@ extends Node2D
 #
 # Plant shooters (Dec 12 2026): potted plants on the ground that wind up (two charge frames) and
 # spit a PINK ball at him. The plant itself can never be parried. Parry the ball (ground or air) and
-# it flies back at the plant that shot it; that is the only way to beat a plant. An air parry of a
+# it flies back at the plant that shot it; that is the only way to beat a plant. Bouncing on a ball
+# (air parry with the ball below his middle) just pops it in place and launches him. An air parry of a
 # ball launches him like any other air parry. The ball hurts him if it touches him unparried.
 #
 # Picker (Dec 12 2026): tabs along the top (HERO, BALLOON, CRITTER, BIRD, PLANT). An enemy tab clears
@@ -885,6 +886,9 @@ const PLANT_HURT_TIME := 0.5  # how long the hurt frame shows before it pops
 const PLANT_RESPAWN := 3.0    # seconds until a beaten plant grows back
 # The ball leaves from the mouth: this far in front of the plant's center, and this far up.
 const MOUTH := Vector2(14.0, -6.0)
+# An air parry counts as a bounce (the ball pops instead of flying back) when the ball's center is
+# lower than this many pixels above his feet. 16 is his middle (he is 32 tall).
+const BOUNCE_ABOVE_FEET := 16.0
 enum Plant { REST, CHARGE, RELEASE }
 
 
@@ -990,11 +994,16 @@ func _update_shots(delta: float) -> void:
 				Burst.spawn(self, n.position, [Palette.PINK, Palette.WHITE], 6, 70.0 * Metrics.K)
 				gone = true
 		elif state == State.PARRY and _zone_rect().intersects(_enemy_rect(b)):
-			# parried: send it back at the plant's middle, faster. Any height counts, ground or air.
+			# parried. A bounce (in the air, ball below his middle, so he hit it downward) pops it in
+			# place: it would look wrong to hit it down and see it fly off sideways. Any other parry
+			# (on the ground, or in the air from the side) sends it back at the plant's middle, faster.
 			var perfect := _parry_is_perfect()
-			var target: Vector2 = (owner["node"] as Node2D).position
-			b["vel"] = (target - n.position).normalized() * shot_speed * reflect_speed
-			b["reflected"] = true
+			if not _grounded() and n.position.y > feet_y - BOUNCE_ABOVE_FEET:
+				gone = true
+			else:
+				var target: Vector2 = (owner["node"] as Node2D).position
+				b["vel"] = (target - n.position).normalized() * shot_speed * reflect_speed
+				b["reflected"] = true
 			if not _grounded():
 				velocity.y = minf(velocity.y, -parry_boost * sqrt(jump_height))
 				hopping = false
