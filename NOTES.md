@@ -19,6 +19,10 @@ Keep it short and update it when something important changes. Do NOT update the 
 - **Main character** (Aaron, Dec 19 2026): a simple base "little guy" in a bellhop style white shirt, black tie and black pants.
   You unlock clothes and hairstyles to make him your own; they swap onto the same cutout rig (one texture slot per body part,
   hair split into front and back layers). Sketch: [concept/hero_base_sketch.jpg](concept/hero_base_sketch.jpg) (bald base, and one with hair and a ponytail).
+  Character creation (Aaron, Dec 19 2026): at the start you pick one of the two base bodies from the sketch
+  (how you want to present yourself), plus hair color and skin color. More bodies and styles unlock as you go.
+  Art implication: keep line art and color fills on SEPARATE layers per part, so skin and hair can be tinted in Godot
+  (modulate, or a palette swap shader) instead of drawing every color.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
