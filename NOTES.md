@@ -15,6 +15,7 @@ Keep it short and update it when something important changes. Do NOT update the 
   and do everything yourself; hiring lets you choose where to focus. Random special events keep days fresh.
 - **Haunted hotel** (Aaron, Dec 19 2026): the hotel is definitely haunted. Ghosts are one of the dungeon enemies, and
   they sometimes bother guests during the day, which triggers special events.
+  Idea (Aaron, Dec 19 2026): you can befriend a ghost and it joins the hotel staff.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
