@@ -1,0 +1,14 @@
+; Engine configuration file.
+; Night Shift (Godot 4.7.2). The old Parry the Moon project in archive/ is skipped via archive/.gdignore.
+
+config_version=5
+
+[application]
+
+config/name="Night Shift"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1

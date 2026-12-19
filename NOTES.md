@@ -33,6 +33,14 @@ Keep it short and update it when something important changes. Do NOT update the 
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
   Test it on the micro games first, since they are tiny. Pixel art stays the fallback.
 
+## Godot project and rigging (Dec 19 2026)
+- The Godot 4.7.2 project now lives at the repo root (`project.godot`). `archive/.gdignore` makes Godot skip the old game.
+- Rig approach DECIDED: Skeleton2D + Bone2D with **Polygon2D skinning**, so limbs bend like noodles (rubber hose look).
+  Rigid parts (head, torso, hands, feet) just sit on bones. Aaron builds it himself in the editor with step by step guidance.
+- Practice character art goes in `art/characters/test_guy/` (naming table in its README): full canvas Procreate PNG export,
+  one fill (pure white, tinted in Godot) + one line PNG per part, plus a red `pivots.png` dots layer marking joints.
+- Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
+
 ## Open questions
 - How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
 - First small target: how many micro games and how tiny a dungeon for a first playable.
