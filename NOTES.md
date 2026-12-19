@@ -19,10 +19,11 @@ Keep it short and update it when something important changes. Do NOT update the 
 ## Phase: planning first, no code yet
 - This time we build a strong roadmap BEFORE coding. The roadmap will be a design doc in this repo (not written yet).
 - Engine: still Godot 4.7.2, GDScript.
-- Art style is OPEN: pixel art (current skills, Aseprite) vs hand drawn Flash/webcomic look (Aaron's background) vs a hybrid.
+- Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
+  (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
+  Test it on the micro games first, since they are tiny. Pixel art stays the fallback.
 
 ## Open questions
-- Art style (see above). Leaning pixel, but hand drawn is a real option.
 - How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
 - First small target: how many micro games and how tiny a dungeon for a first playable.
 - Target hardware: the Retroid Pocket (landscape) was the plan for Parry the Moon; confirm it still applies.
