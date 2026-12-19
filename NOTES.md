@@ -16,6 +16,9 @@ Keep it short and update it when something important changes. Do NOT update the 
 - **Haunted hotel** (Aaron, Dec 19 2026): the hotel is definitely haunted. Ghosts are one of the dungeon enemies, and
   they sometimes bother guests during the day, which triggers special events.
   Idea (Aaron, Dec 19 2026): you can befriend a ghost and it joins the hotel staff.
+- **Main character** (Aaron, Dec 19 2026): a simple base "little guy" in a bellhop style white shirt, black tie and black pants.
+  You unlock clothes and hairstyles to make him your own; they swap onto the same cutout rig (one texture slot per body part,
+  hair split into front and back layers). Sketch: [concept/hero_base_sketch.jpg](concept/hero_base_sketch.jpg) (bald base, and one with hair and a ponytail).
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
