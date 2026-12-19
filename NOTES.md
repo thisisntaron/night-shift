@@ -37,7 +37,7 @@ Keep it short and update it when something important changes. Do NOT update the 
 - Commits end with the attribution lines the session gives. Aaron sometimes commits too; always `git pull --rebase` first.
 
 ## Repo layout
-- Repo is being renamed from parry-the-moon to night-shift (Dec 19 2026, Aaron does it in Settings). Old GitHub URLs redirect.
+- Repo renamed from parry-the-moon to night-shift (Dec 19 2026). Old GitHub URLs redirect.
 - `archive/parry-the-moon/` holds the whole old game (Godot project, art, web build, 3DS port, its NOTES.md).
   Commit 2acd2e2 is the last commit before the move (the full history is kept in git).
 - The old GitHub Actions (Android APK build, 3DS build) were moved to `archive/parry-the-moon/github-workflows/`,
