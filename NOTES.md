@@ -13,6 +13,8 @@ Keep it short and update it when something important changes. Do NOT update the 
   Cooking Mama style towel and sheet folding, Diner Dash style amenity delivery. More to come.
 - **Progression:** money buys hotel upgrades, cosmetics and staff hires. You start short staffed with only a few rooms
   and do everything yourself; hiring lets you choose where to focus. Random special events keep days fresh.
+- **Haunted hotel** (Aaron, Dec 19 2026): the hotel is definitely haunted. Ghosts are one of the dungeon enemies, and
+  they sometimes bother guests during the day, which triggers special events.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
