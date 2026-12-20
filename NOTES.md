@@ -42,6 +42,8 @@ Keep it short and update it when something important changes. Do NOT update the 
 - Limb weights: `tools/auto_weight_limb.gd` (select limb Polygon2Ds in rest pose, open it in the Script editor, File > Run) sets smooth
   2 bone weights exactly; logic in `tools/limb_weights.gd`. Hand painting is fine for rigid parts. Limb meshes need a quad "ladder"
   made in the Polygons tab, or Godot's auto triangles tear when bending.
+- Extreme bends (Aaron, Dec 20 2026): limbs stay 2 bones; keep normal bends under ~90 degrees. For extreme poses (hug, carrying
+  a tray) swap in a separately drawn bent limb piece instead of folding the mesh (classic Flash trick).
 - Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
 
 ## Open questions
