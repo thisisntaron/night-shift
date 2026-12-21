@@ -44,6 +44,9 @@ Keep it short and update it when something important changes. Do NOT update the 
   made in the Polygons tab, or Godot's auto triangles tear when bending.
 - Extreme bends (Aaron, Dec 20 2026): limbs stay 2 bones; keep normal bends under ~90 degrees. For extreme poses (hug, carrying
   a tray) swap in a separately drawn bent limb piece instead of folding the mesh (classic Flash trick).
+- Outfits (Aaron, Dec 21 2026): OVERLAY approach. The bald base body stays intact; each clothing piece is its own skinned
+  Polygon2D on the same bones (line + fill, white fills for tinting), shown or hidden per outfit. Baggy clothes are planned,
+  so clothing gets its own bigger meshes instead of reusing the body meshes. Draw outfits on the same canvas and T pose.
 - Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
 
 ## Open questions
