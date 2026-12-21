@@ -47,6 +47,8 @@ Keep it short and update it when something important changes. Do NOT update the 
 - Outfits (Aaron, Dec 21 2026): OVERLAY approach. The bald base body stays intact; each clothing piece is its own skinned
   Polygon2D on the same bones (line + fill, white fills for tinting), shown or hidden per outfit. Baggy clothes are planned,
   so clothing gets its own bigger meshes instead of reusing the body meshes. Draw outfits on the same canvas and T pose.
+  Body parts a piece fully covers are HIDDEN while it is worn: `characters/outfit.gd` on the outfit node, list them in `hides`.
+  Draw order uses z_index (see art/characters/test_guy/outfits/bellhop/README.md).
 - Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
 
 ## Open questions
