@@ -241,7 +241,7 @@ bone_angle = 90.0
 
 [node name="Torso" type="Bone2D" parent="Skeleton2D/Hips" unique_id=833350314]
 rotation = 0.07814368
-scale = Vector2(0.9999997, 0.9999997)
+scale = Vector2(0.9999995, 0.9999995)
 rest = Transform2D(1, 0, 0, 1, 0, 0)
 
 [node name="Head" type="Bone2D" parent="Skeleton2D/Hips/Torso" unique_id=393490510]
@@ -338,6 +338,7 @@ polygons = [PackedInt32Array(0, 29, 2, 1), PackedInt32Array(29, 28, 3, 2), Packe
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 0.9293633, 0.70105076, 0.40673715, 0.14242496, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.14242496, 0.4067394, 0.70105183, 0.9293639, 1, 1, 1, 1, 1), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0.07063672, 0.2989492, 0.59326285, 0.85757506, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.85757506, 0.5932606, 0.29894817, 0.07063609, 0, 0, 0, 0, 0)]
 
 [node name="Hip_Fill" type="Polygon2D" parent="Body" unique_id=1829917455]
+z_index = 1
 texture = ExtResource("2_3u3d2")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609.65845, 397.97684, 649.4905, 457.99045, 663.29895, 569.52014, 656.3947, 609.3522, 621.3425, 609.3522, 560.79785, 577.4866, 515.65485, 485.0762, 509.28174)
@@ -345,6 +346,7 @@ uv = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609
 bones = ["Hips", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="Hip_Line" type="Polygon2D" parent="Body" unique_id=449093495]
+z_index = 1
 texture = ExtResource("3_mwpv8")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609.65845, 397.97684, 649.4905, 457.99045, 663.29895, 569.52014, 656.3947, 609.3522, 621.3425, 609.3522, 560.79785, 577.4866, 515.65485, 485.0762, 509.28174)
@@ -352,6 +354,7 @@ uv = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609
 bones = ["Hips", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="ArmL_Fill" type="Polygon2D" parent="Body" unique_id=1028719898]
+z_index = 2
 texture = ExtResource("2_gsi2f")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(139.02406, 428.06125, 169.07466, 428.06125, 197.64125, 428.06125, 229.9178, 427.69025, 262.56537, 426.20627, 295.58392, 426.20627, 327.11847, 425.0933, 360.87903, 425.0933, 398.3495, 423.98032, 431.739, 418.4154, 444.72382, 400.23663, 442.8689, 378.71893, 415.78625, 367.58908, 376.8318, 366.1051, 354.2011, 366.8471, 326.7475, 366.1051, 297.06787, 367.58908, 267.75928, 367.58908, 232.51479, 369.07306, 200.98021, 369.44406, 172.78459, 368.33105, 140.87904, 366.8471, 123.07127, 350.89432, 88.93976, 338.2805, 48.501312, 350.52332, 35.145493, 392.44574, 46.275345, 429.91623, 72.98697, 447.72397, 109.71547, 449.20798)
@@ -360,6 +363,7 @@ polygons = [PackedInt32Array(21, 0, 1, 20), PackedInt32Array(20, 19, 2, 1), Pack
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0.10542909, 0.6615691, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.7452043, 0.1339252, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(1, 1, 1, 0.8945709, 0.33843088, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25479567, 0.8660748, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="ArmL_Line" type="Polygon2D" parent="Body" unique_id=4629459]
+z_index = 2
 texture = ExtResource("3_3u3d2")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(139.02406, 428.06125, 169.07466, 428.06125, 197.64125, 428.06125, 229.9178, 427.69025, 262.56537, 426.20627, 295.58392, 426.20627, 327.11847, 425.0933, 360.87903, 425.0933, 398.3495, 423.98032, 431.739, 418.4154, 444.72382, 400.23663, 442.8689, 378.71893, 415.78625, 367.58908, 376.8318, 366.1051, 354.2011, 366.8471, 326.7475, 366.1051, 297.06787, 367.58908, 267.75928, 367.58908, 232.51479, 369.07306, 200.98021, 369.44406, 172.78459, 368.33105, 140.87904, 366.8471, 123.07127, 350.89432, 88.93976, 338.2805, 48.501312, 350.52332, 35.145493, 392.44574, 46.275345, 429.91623, 72.98697, 447.72397, 109.71547, 449.20798)
@@ -368,6 +372,7 @@ polygons = [PackedInt32Array(21, 0, 1, 20), PackedInt32Array(20, 19, 2, 1), Pack
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0.10542909, 0.6615691, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.7452043, 0.1339252, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(1, 1, 1, 0.8945709, 0.33843088, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25479567, 0.8660748, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="Torso_Fill" type="Polygon2D" parent="Body" unique_id=44335355]
+z_index = 3
 texture = ExtResource("10_tvgq7")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(464, 360, 392, 384, 384, 448, 376, 552, 384, 608, 424, 616, 592, 608, 624, 584, 608, 496, 584, 424, 544, 368)
@@ -375,6 +380,7 @@ uv = PackedVector2Array(464, 360, 392, 384, 384, 448, 376, 552, 384, 608, 424, 6
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="Torso_Line" type="Polygon2D" parent="Body" unique_id=1707201870]
+z_index = 3
 texture = ExtResource("11_tvgq7")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(464, 360, 392, 384, 384, 448, 376, 552, 384, 608, 424, 616, 592, 608, 624, 584, 608, 496, 584, 424, 544, 368)
@@ -382,6 +388,7 @@ uv = PackedVector2Array(464, 360, 392, 384, 384, 448, 376, 552, 384, 608, 424, 6
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="ArmR_Fill" type="Polygon2D" parent="Body" unique_id=1139100815]
+z_index = 4
 texture = ExtResource("12_rh0ti")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(503.99997, 360, 503.99997, 424, 552, 424, 592, 424, 640, 424, 656, 424, 672, 424, 687.99994, 424, 704, 424, 720, 424, 735.99994, 424, 776, 424, 816, 424, 839.99994, 447.99997, 887.99994, 447.99997, 919.99994, 407.99997, 919.99994, 360, 887.99994, 328, 839.99994, 328, 816, 360, 768, 360, 735.99994, 360, 720, 360, 704, 360, 687.99994, 360, 672, 360, 656, 360, 640, 360, 592, 360, 552, 360)
@@ -390,6 +397,7 @@ polygons = [PackedInt32Array(0, 1, 2, 29), PackedInt32Array(29, 28, 3, 2), Packe
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(1, 1, 1, 1, 1, 1, 0.9783711, 0.79955953, 0.5187461, 0.2319336, 0.035121553, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.035121553, 0.2319336, 0.5187461, 0.79955953, 0.9783711, 1, 1, 1, 1), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0.021628907, 0.20044047, 0.4812539, 0.7680664, 0.96487844, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.96487844, 0.7680664, 0.4812539, 0.20044047, 0.021628907, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="ArmR_Line" type="Polygon2D" parent="Body" unique_id=1631624706]
+z_index = 4
 texture = ExtResource("13_2f6jq")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(503.99997, 360, 503.99997, 424, 552, 424, 592, 424, 640, 424, 656, 424, 672, 424, 687.99994, 424, 704, 424, 720, 424, 735.99994, 424, 776, 424, 816, 424, 839.99994, 447.99997, 887.99994, 447.99997, 919.99994, 407.99997, 919.99994, 360, 887.99994, 328, 839.99994, 328, 816, 360, 768, 360, 735.99994, 360, 720, 360, 704, 360, 687.99994, 360, 672, 360, 656, 360, 640, 360, 592, 360, 552, 360)
@@ -398,6 +406,7 @@ polygons = [PackedInt32Array(0, 1, 2, 29), PackedInt32Array(29, 28, 3, 2), Packe
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(1, 1, 1, 1, 1, 1, 0.9783711, 0.79955953, 0.5187461, 0.2319336, 0.035121553, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.035121553, 0.2319336, 0.5187461, 0.79955953, 0.9783711, 1, 1, 1, 1), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0.021628907, 0.20044047, 0.4812539, 0.7680664, 0.96487844, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.96487844, 0.7680664, 0.4812539, 0.20044047, 0.021628907, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="Head_Fill" type="Polygon2D" parent="Body" unique_id=1187443748]
+z_index = 5
 texture = ExtResource("14_hc8em")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(439.99994, 359.99997, 439.99994, 392, 511.99994, 392, 511.99994, 359.99997, 599.99994, 335.99997, 656, 255.99997, 656, 136, 583.99994, 40, 384, 23.999996, 295.99997, 136, 295.99997, 287.99997, 367.99997, 343.99997)
@@ -405,7 +414,9 @@ uv = PackedVector2Array(439.99994, 359.99997, 439.99994, 392, 511.99994, 392, 51
 bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="Head_Line" type="Polygon2D" parent="Body" unique_id=1526799884]
+z_index = 5
 position = Vector2(762, 283)
+rotation = 0.0010503805
 offset = Vector2(-762, -283)
 texture = ExtResource("15_oig1x")
 skeleton = NodePath("../../Skeleton2D")
@@ -415,3 +426,18 @@ bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/T
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1167011074]
 libraries/ = SubResource("AnimationLibrary_c8px3")
+autoplay = &"idle"
+
+[node name="Outfit_bellhop" type="Node2D" parent="." unique_id=1565598888]
+
+[node name="shirt" type="Polygon2D" parent="Outfit_bellhop" unique_id=2006151646]
+
+[node name="pant hip" type="Polygon2D" parent="Outfit_bellhop" unique_id=214927717]
+
+[node name="sleeveL" type="Polygon2D" parent="Outfit_bellhop" unique_id=916292778]
+
+[node name="sleeveR" type="Polygon2D" parent="Outfit_bellhop" unique_id=23284580]
+
+[node name="pantsL" type="Polygon2D" parent="Outfit_bellhop" unique_id=2067158912]
+
+[node name="pantsR" type="Polygon2D" parent="Outfit_bellhop" unique_id=1434171807]
