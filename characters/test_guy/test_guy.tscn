@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://b6cuxk2rfnm4o" path="res://art/characters/test_guy/arm_R_line.png" id="13_2f6jq"]
 [ext_resource type="Texture2D" uid="uid://s3y6dsi64yll" path="res://art/characters/test_guy/head_fill.png" id="14_hc8em"]
 [ext_resource type="Texture2D" uid="uid://bpvgfssl4rca0" path="res://art/characters/test_guy/head_line.png" id="15_oig1x"]
+[ext_resource type="Texture2D" uid="uid://doicbio64a7uv" path="res://art/characters/test_guy/outfits/bellhop/shirt_line.png" id="16_c8px3"]
+[ext_resource type="Texture2D" uid="uid://g8lgoukkptn" path="res://art/characters/test_guy/outfits/bellhop/shirt_fill.png" id="17_2rm7v"]
+[ext_resource type="Texture2D" uid="uid://csbqnabfkc66g" path="res://art/characters/test_guy/outfits/bellhop/pants_hip_fill.png" id="18_2rm7v"]
 
 [sub_resource type="Animation" id="Animation_oig1x"]
 length = 0.001
@@ -430,9 +433,30 @@ autoplay = &"idle"
 
 [node name="Outfit_bellhop" type="Node2D" parent="." unique_id=1565598888]
 
-[node name="shirt" type="Polygon2D" parent="Outfit_bellhop" unique_id=2006151646]
+[node name="shirt_fill" type="Polygon2D" parent="Outfit_bellhop" unique_id=2006151646]
+z_index = 3
+texture = ExtResource("17_2rm7v")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(423.99997, 352, 472, 344, 528, 352, 583.99994, 376, 608, 472, 623.99994, 576, 528, 632, 423.99997, 632, 359.99997, 576, 376, 408)
+uv = PackedVector2Array(423.99997, 352, 472, 344, 528, 352, 583.99994, 376, 608, 472, 623.99994, 576, 528, 632, 423.99997, 632, 359.99997, 576, 376, 408)
+bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
-[node name="pant hip" type="Polygon2D" parent="Outfit_bellhop" unique_id=214927717]
+[node name="shirt_line" type="Polygon2D" parent="Outfit_bellhop" unique_id=1145820642]
+z_index = 3
+texture = ExtResource("16_c8px3")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(423.99997, 352, 472, 344, 528, 352, 583.99994, 376, 608, 472, 623.99994, 576, 528, 632, 423.99997, 632, 359.99997, 576, 376, 408)
+uv = PackedVector2Array(423.99997, 352, 472, 344, 528, 352, 583.99994, 376, 608, 472, 623.99994, 576, 528, 632, 423.99997, 632, 359.99997, 576, 376, 408)
+bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="pant hip_fill" type="Polygon2D" parent="Outfit_bellhop" unique_id=214927717]
+z_index = 1
+rotation = -0.0024415369
+texture = ExtResource("18_2rm7v")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(376.00006, 552.00006, 368.00003, 600.00006, 400, 648.00006, 472.00006, 664.00006, 568.00006, 656.00006, 616.00006, 616.00006, 616.00006, 560.00006, 576.00006, 512.00006, 480.00006, 504.00006, 408.00006, 528.00006)
+uv = PackedVector2Array(376.00006, 552.00006, 368.00003, 600.00006, 400, 648.00006, 472.00006, 664.00006, 568.00006, 656.00006, 616.00006, 616.00006, 616.00006, 560.00006, 576.00006, 512.00006, 480.00006, 504.00006, 408.00006, 528.00006)
+bones = ["Hips", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="sleeveL" type="Polygon2D" parent="Outfit_bellhop" unique_id=916292778]
 
