@@ -23,5 +23,5 @@ is deleted from the scene. Pivot dots in canvas pixels (x, y). "L" = screen left
 | neck | 477, 363 | |
 | shoulder | 410, 389 | 540, 389 |
 | hip center | 484, 580 | |
-| hip | 415, 604 | 545, 602 |
+| hip | 415, 604 | 534, 602 (leg moved 11 px left by eye, Dec 26) |
 | elbow (v1, arms barely changed) | 254, 394 | 705, 391 |
