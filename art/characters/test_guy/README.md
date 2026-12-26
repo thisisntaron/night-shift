@@ -14,13 +14,14 @@ One fill + one line PNG per part. Fills in pure white (they get tinted in Godot)
 | foot, screen left / right (optional) | foot_L_*.png, foot_R_*.png |
 | pivot dots (red, not shown in game) | pivots.png |
 
-## Current files (Dec 19 2026, canvas 958x949, T pose)
-Pivot dots in canvas pixels (x, y). "L" = screen left.
+## Current files (rig v2, Dec 21 2026, canvas 958x949, T pose)
+Cleaner redraw. The hip is fill only (no line). hip_line.png is the old open-bottom line, kept only until the Hip_Line node
+is deleted from the scene. Pivot dots in canvas pixels (x, y). "L" = screen left. v2 dots have no elbows or knees.
 
 | Joint | L | R |
 |---|---|---|
-| neck | 475, 365 | |
-| shoulder | 422, 395 | 542, 391 |
-| elbow | 254, 394 | 705, 391 |
-| hip | 416, 616 | 572, 612 |
-| knee | 410, 762 | 572, 763 |
+| neck | 477, 363 | |
+| shoulder | 410, 389 | 540, 389 |
+| hip center | 484, 580 | |
+| hip | 415, 604 | 545, 602 |
+| elbow (v1, arms barely changed) | 254, 394 | 705, 391 |
