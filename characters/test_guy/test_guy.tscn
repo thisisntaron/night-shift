@@ -352,14 +352,6 @@ polygon = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709
 uv = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609.65845, 397.97684, 649.4905, 457.99045, 663.29895, 569.52014, 656.3947, 609.3522, 621.3425, 609.3522, 560.79785, 577.4866, 515.65485, 485.0762, 509.28174)
 bones = ["Hips", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
-[node name="Hip_Line" type="Polygon2D" parent="Body" unique_id=449093495]
-z_index = 1
-texture = ExtResource("3_mwpv8")
-skeleton = NodePath("../../Skeleton2D")
-polygon = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609.65845, 397.97684, 649.4905, 457.99045, 663.29895, 569.52014, 656.3947, 609.3522, 621.3425, 609.3522, 560.79785, 577.4866, 515.65485, 485.0762, 509.28174)
-uv = PackedVector2Array(430.37357, 528.93225, 392.1348, 550.70703, 375.6709, 609.65845, 397.97684, 649.4905, 457.99045, 663.29895, 569.52014, 656.3947, 609.3522, 621.3425, 609.3522, 560.79785, 577.4866, 515.65485, 485.0762, 509.28174)
-bones = ["Hips", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_L/Forearm_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Torso/UpperArm_R/Forearm_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_L/Shin_L", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/Thigh_R/Shin_R", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
-
 [node name="ArmL_Fill" type="Polygon2D" parent="Body" unique_id=1028719898]
 z_index = 2
 texture = ExtResource("2_gsi2f")
@@ -422,9 +414,6 @@ bones = ["Hips", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hips/T
 
 [node name="Head_Line" type="Polygon2D" parent="Body" unique_id=1526799884]
 z_index = 5
-position = Vector2(762, 283)
-rotation = 0.0010503805
-offset = Vector2(-762, -283)
 texture = ExtResource("15_oig1x")
 skeleton = NodePath("../../Skeleton2D")
 polygon = PackedVector2Array(439.99994, 359.99997, 439.99994, 392, 511.99994, 392, 511.99994, 359.99997, 599.99994, 335.99997, 656, 255.99997, 656, 136, 583.99994, 40, 384, 23.999996, 295.99997, 136, 295.99997, 287.99997, 367.99997, 343.99997)
@@ -436,6 +425,7 @@ libraries/ = SubResource("AnimationLibrary_c8px3")
 autoplay = &"idle"
 
 [node name="Outfit_bellhop" type="Node2D" parent="." unique_id=1565598888]
+visible = false
 
 [node name="shirt_fill" type="Polygon2D" parent="Outfit_bellhop" unique_id=2006151646]
 z_index = 3
