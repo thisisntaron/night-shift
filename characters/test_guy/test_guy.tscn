@@ -248,22 +248,19 @@ bone_angle = 90.0
 
 [node name="Torso" type="Bone2D" parent="Skeleton2D/Hips" unique_id=833350314]
 rotation = 0.07814368
-scale = Vector2(0.9999995, 0.9999995)
 rest = Transform2D(1, 0, 0, 1, 0, 0)
 
 [node name="Head" type="Bone2D" parent="Skeleton2D/Hips/Torso" unique_id=393490510]
 position = Vector2(-19, -249)
 rotation = -0.11048292
-scale = Vector2(0.99999976, 0.99999976)
 rest = Transform2D(1, 0, 0, 1, -19, -249)
 auto_calculate_length_and_angle = false
 length = 330.0
 bone_angle = -90.0
 
 [node name="UpperArm_L" type="Bone2D" parent="Skeleton2D/Hips/Torso" unique_id=401624938]
-position = Vector2(-83.34886, -215.99765)
+position = Vector2(-72, -219)
 rotation = -1.2127898
-scale = Vector2(0.9999998, 0.9999998)
 rest = Transform2D(1, 0, 0, 1, -72, -219)
 
 [node name="Forearm_L" type="Bone2D" parent="Skeleton2D/Hips/Torso/UpperArm_L" unique_id=160153789]
@@ -275,14 +272,13 @@ length = 210.0
 bone_angle = 180.0
 
 [node name="UpperArm_R" type="Bone2D" parent="Skeleton2D/Hips/Torso" unique_id=731092071]
-position = Vector2(65.72387, -219.7849)
+position = Vector2(48, -233)
 rotation = 0.99163276
 rest = Transform2D(1, 0, 0, 1, 48, -233)
 
 [node name="Forearm_R" type="Bone2D" parent="Skeleton2D/Hips/Torso/UpperArm_R" unique_id=1369252451]
 position = Vector2(163, 0)
 rotation = 0.17453294
-scale = Vector2(0.9999995, 0.9999995)
 rest = Transform2D(1, 0, 0, 1, 163, 0)
 auto_calculate_length_and_angle = false
 length = 210.0
@@ -300,8 +296,8 @@ length = 170.0
 bone_angle = 90.0
 
 [node name="Thigh_R" type="Bone2D" parent="Skeleton2D/Hips" unique_id=1100674071]
-position = Vector2(51, -2)
-rest = Transform2D(1, 0, 0, 1, 78, -2)
+position = Vector2(40, -2)
+rest = Transform2D(1, 0, 0, 1, 51, -2)
 
 [node name="Shin_R" type="Bone2D" parent="Skeleton2D/Hips/Thigh_R" unique_id=1950637809]
 position = Vector2(0, 151)
