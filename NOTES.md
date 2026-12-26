@@ -41,11 +41,12 @@ Keep it short and update it when something important changes. Do NOT update the 
   one fill (pure white, tinted in Godot) + one line PNG per part, plus a red `pivots.png` dots layer marking joints.
 - Meshes for bendy pieces (Aaron, Dec 26 2026): do NOT hand trace them. Use `tools/auto_mesh_limb.gd`: select the piece's fill
   Polygon2D (it only needs a texture), open the script in the Script editor, File > Run. It makes the outline, quad ladder and
-  weights, and updates or creates the matching line node (`X_Fill` + `X_Line`, `x_fill.png` + `x_line.png`). It guesses the limb
-  bones; Ctrl/Cmd+click bones too to choose them (one bone = stiff piece, two or more in a row = bendy). Rerun it after
+  weights, and updates the matching line node (`X_Fill` + `X_Line`, `x_fill.png` + `x_line.png`); a brand new piece gets its line
+  node created. It guesses the bones: two for a limb, else the bone the piece is named after (Head, Torso, Hip), else the
+  nearest one. Ctrl/Cmd+click bones too to choose them (one bone = stiff piece, two or more in a row = bendy). Rerun it after
   changing art or moving a joint. Works from the rest pose, so the current pose doesn't matter. Logic in `tools/limb_mesher.gd`,
   test: `godot --headless -s tests/test_limb_mesher.gd`.
-- Pieces that never bend (head, hip, hats, props) can skip meshes: a plain sprite on a bone is enough.
+- Pieces that never bend (head, hip, hats, props) can also be a plain sprite on a bone, but the tool meshes them fine too.
 - `tools/auto_weight_limb.gd` only redoes the weights of a mesh you shaped by hand (select it in rest pose, File > Run).
 - Extreme bends (Aaron, Dec 20 2026): limbs stay 2 bones; keep normal bends under ~90 degrees. For extreme poses (hug, carrying
   a tray) swap in a separately drawn bent limb piece instead of folding the mesh (classic Flash trick).

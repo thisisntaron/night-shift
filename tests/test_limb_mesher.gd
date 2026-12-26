@@ -7,7 +7,11 @@ const LIMBS := {
 	"leg_L": "Thigh_L", "leg_R": "Thigh_R", "arm_L": "UpperArm_L", "arm_R": "UpperArm_R",
 	"outfits/bellhop/pants_leg_L": "Thigh_L", "outfits/bellhop/sleeve_R": "UpperArm_R",
 }
-const NOT_LIMBS := ["head", "torso", "hip"]
+## Stiff pieces: art, node name, the one bone they should land on.
+const STIFF := [
+	["head", "Head_Fill", "Head"], ["torso", "Torso_Fill", "Torso"], ["hip", "Hip_Fill", "Hips"],
+	["outfits/bellhop/pants_hip", "pant hip_fill", "Hips"], ["outfits/bellhop/shirt", "shirt_fill", "Torso"],
+]
 
 var failed := 0
 
@@ -39,12 +43,16 @@ func _run() -> void:
 		_check(LimbMesher.build(poly, skel, art).polygon == mesh.polygon, part + " ignores the current pose")
 		thigh.rotation -= 0.7
 
-	for part: String in NOT_LIMBS:
-		_check(LimbMesher.build(poly, skel, _art(part)).has("error"), part + " is not mistaken for a limb")
-	var head: Array[Bone2D] = [skel.get_node("Hips/Torso/Head")]
-	var stiff := LimbMesher.build(poly, skel, _art("head"), head)
-	_check(not stiff.has("error") and _uncovered(_art("head"), stiff) == 0, "head works as a stiff piece")
-	var split: Array[Bone2D] = [head[0], skel.get_node("Hips/Thigh_R")]
+	for row: Array in STIFF:
+		var art := _art(row[0])
+		poly.name = row[1]
+		var guessed := LimbMesher.build(poly, skel, art)
+		_check(guessed.get("report", "").ends_with("on " + row[2]), row[0] + " lands on " + row[2])
+		_check(_uncovered(art, guessed) == 0 and _weights_add_up(guessed), row[0] + " covers all of its ink")
+		var bone: Array[Bone2D] = [skel.find_child(row[2])]
+		var chosen := LimbMesher.build(poly, skel, art, bone)
+		_check(chosen.get("polygon") == guessed.polygon, row[0] + " is the same with the bone selected")
+	var split: Array[Bone2D] = [skel.get_node("Hips/Torso/Head"), skel.get_node("Hips/Thigh_R")]
 	_check(LimbMesher.build(poly, skel, _art("head"), split).has("error"), "unconnected bones are refused")
 
 	print("FAILED: %d" % failed if failed else "All good")

@@ -1,10 +1,11 @@
-## Editor button: makes the whole mesh for a bendy piece (outline, ladder, weights, line copy).
+## Editor button: makes the whole mesh for a piece (outline, ladder, weights, line copy).
 ##
 ## 1. Select the piece's fill Polygon2D (e.g. LegR_Fill). It only needs a Texture.
 ## 2. Open this file in the Script editor and press File > Run (Ctrl+Shift+X / Cmd+Shift+X).
-## It guesses the limb bones. To choose them yourself, Ctrl/Cmd+click the bones as well:
+## It guesses the bones: two for a limb, one for a stiff piece like the head. To choose them yourself, Ctrl/Cmd+click the bones as well:
 ## one bone = stiff piece, two or more in a row = bendy piece.
-## The matching line node is updated too, or created if it's missing. Undo with Ctrl+Z / Cmd+Z.
+## The matching line node is updated too. A brand new piece also gets its line node created; a piece
+## that already has a mesh and no line (like the hip) is left lineless on purpose. Undo with Ctrl+Z / Cmd+Z.
 @tool
 extends EditorScript
 
@@ -45,7 +46,7 @@ func _mesh_piece(fill: Polygon2D, bones: Array[Bone2D]) -> void:
 	# The line art shares the fill's mesh, so the mesh has to cover both.
 	var line := _sibling(fill, "_fill", "_line")
 	var line_tex: Texture2D = line.texture if line else null
-	if line_tex == null:
+	if line_tex == null and (line or fill.polygon.is_empty()):
 		var path := LimbMesher.line_path_for(fill.texture)
 		if path != "":
 			line_tex = load(path)

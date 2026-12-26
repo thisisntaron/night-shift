@@ -23,7 +23,7 @@ const MAX_LIMB_FATNESS := 0.2
 
 ## Works out the mesh. Changes nothing in the scene.
 ## art: every texture the mesh has to cover (fill, and line if there is one), same canvas size.
-## picked: the bones to use, or empty to guess the limb. One bone = stiff, two or more = bendy.
+## picked: the bones to use, or empty to guess them. One bone = stiff, two or more = bendy.
 ## Returns {error} or {polygon, polygons, bones, report, warnings}.
 static func build(poly: Polygon2D, skel: Skeleton2D, art: Array[Texture2D],
 		picked: Array[Bone2D] = [], blend_px: float = 40.0) -> Dictionary:
@@ -35,11 +35,20 @@ static func build(poly: Polygon2D, skel: Skeleton2D, art: Array[Texture2D],
 
 	# Bones live in skeleton space, the drawing lives in the polygon's own space.
 	var to_poly := poly.get_global_transform().affine_inverse() * skel.get_global_transform()
-	var chain := _sort_chain(picked) if not picked.is_empty() else _guess_limb(pixels, skel, to_poly)
-	if chain.is_empty():
-		if picked.is_empty():
-			return {"error": "doesn't look like a limb. If it bends, also select its bones. If it's stiff, also select its one bone (or use a plain sprite)"}
-		return {"error": "the selected bones must form one chain, each one the parent of the next"}
+	var chain: Array[Bone2D] = []
+	if not picked.is_empty():
+		chain = _sort_chain(picked)
+		if chain.is_empty():
+			return {"error": "the selected bones must form one chain, each one the parent of the next"}
+	else:
+		chain = _guess_limb(pixels, skel, to_poly)
+		if chain.is_empty():
+			chain = _bone_named_like(poly.name, skel)
+		if chain.is_empty():
+			chain = _nearest_bone(pixels, skel, to_poly)
+			if chain.is_empty():
+				return {"error": "the skeleton has no bones"}
+			warnings.append("not a limb, so I attached it to the nearest bone, %s. If that's wrong, select the right bone too and run it again" % chain[0].name)
 
 	var spine := _spine(chain, to_poly)
 	for i in spine.size() - 1:
@@ -184,6 +193,31 @@ static func _guess_limb(pixels: PackedVector2Array, skel: Skeleton2D, to_poly: T
 		if fatness < best_fatness:
 			best_fatness = fatness
 			best = pair
+	return best
+
+
+## For stiff pieces: the bone the piece is named after (Head_Fill -> Head, "pant hip_fill" -> Hips).
+static func _bone_named_like(piece: String, skel: Skeleton2D) -> Array[Bone2D]:
+	for bone in LimbWeights._all_bones(skel):
+		if piece.to_lower().contains(str(bone.name).to_lower().trim_suffix("s")):
+			return [bone]
+	return []
+
+
+## For stiff pieces with any other name (a shirt, a hat): the bone closest to the ink.
+static func _nearest_bone(pixels: PackedVector2Array, skel: Skeleton2D, to_poly: Transform2D) -> Array[Bone2D]:
+	var best: Array[Bone2D] = []
+	var best_total := INF
+	var step := maxi(1, pixels.size() / 1500)
+	for bone in LimbWeights._all_bones(skel):
+		var single: Array[Bone2D] = [bone]
+		var spine := _spine(single, to_poly)
+		var total := 0.0
+		for i in range(0, pixels.size(), step):
+			total += LimbWeights._seg_dist(pixels[i], spine[0], spine[1])
+		if total < best_total:
+			best_total = total
+			best = single
 	return best
 
 
