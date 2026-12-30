@@ -39,8 +39,8 @@ Only move something to "decided" there when Aaron says so.
 
 ## Phase: building milestone 1 (since Dec 30 2026)
 - The planning phase produced [DESIGN.md](DESIGN.md): demo scope plus a 9 milestone build roadmap, approved by Aaron.
-- Milestone 1 is one gray box dungeon room. **Aaron writes this code himself** and Claude guides one small step at a time,
-  like the rig. Don't write it for him unless he asks.
+- Milestone 1 is one gray box dungeon room. **Aaron writes this code** and Claude guides one small step at a time,
+  like the rig. Don't write it for Aaron unless asked.
 - Engine: still Godot 4.7.2, GDScript.
 - Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
