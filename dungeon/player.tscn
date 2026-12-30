@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://daeieopxfekvc"]
+
+[ext_resource type="Script" uid="uid://b7w81vcqn5886" path="res://dungeon/player.gd" id="1_7an61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54261"]
+size = Vector2(36, 20)
+
+[node name="Player" type="CharacterBody2D" unique_id=901223526]
+motion_mode = 1
+script = ExtResource("1_7an61")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=653626537]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+color = Color(0.68514574, 0.6851458, 0.6851457, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255464110]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_54261")

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bsxiyxxp4gx6u"]
+
+[ext_resource type="PackedScene" uid="uid://daeieopxfekvc" path="res://dungeon/player.tscn" id="1_yswo1"]
+[ext_resource type="PackedScene" uid="uid://ckxwvm4trnkyd" path="res://dungeon/crate.tscn" id="2_4oo60"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_digsg"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeox"]
+size = Vector2(40, 648)
+
+[node name="Room" type="Node2D" unique_id=815320501]
+y_sort_enabled = true
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=489779282]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.20691353, 0.20691356, 0.20691353, 1)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1973194628]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 1112.0
+offset_bottom = 608.0
+color = Color(0.39498678, 0.3949867, 0.3949867, 1)
+
+[node name="Player" parent="." unique_id=901223526 instance=ExtResource("1_yswo1")]
+position = Vector2(576, 324)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1123052487]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1840742901]
+position = Vector2(576, 20)
+shape = SubResource("RectangleShape2D_digsg")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=647440178]
+position = Vector2(576, 628)
+shape = SubResource("RectangleShape2D_digsg")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1646495818]
+position = Vector2(20, 324)
+shape = SubResource("RectangleShape2D_7jeox")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1828355694]
+position = Vector2(1132, 324)
+shape = SubResource("RectangleShape2D_7jeox")
+
+[node name="Crate" parent="." unique_id=438410947 instance=ExtResource("2_4oo60")]
+position = Vector2(800, 400)
