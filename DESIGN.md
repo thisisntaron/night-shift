@@ -13,7 +13,7 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 | 3 | How day and night connect | **decided** (Dec 30 2026), demo versions proposed |
 | 4 | Which micro games | **decided** (Dec 30 2026) |
 | 5 | Characters and enemies | **decided** (Dec 30 2026) |
-| 6 | Build roadmap | proposed, waiting for Aaron's OK |
+| 6 | Build roadmap | **approved** (Dec 30 2026), milestone 1 in progress |
 
 ## The game in short (decided)
 
@@ -137,7 +137,9 @@ At half health they speed up. When you win, they finally check out.
 
 **Rough art count for the demo:** 4 new rigs (ghost, bat, bones, boss), 3 guest looks and 1 manager drawing.
 
-## Step 6: build roadmap (proposed)
+## Step 6: build roadmap (approved by Aaron, Dec 30 2026)
+
+**Now: milestone 1, one fun room.** Aaron writes the code, Claude guides one small step at a time.
 
 Two rules. Every milestone ends with something you can play. Gray boxes come first, so we never draw art for an idea
 that turns out not to be fun.
