@@ -10,8 +10,8 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 |---|---|---|
 | 1 | Demo size | **decided** (Dec 30 2026) |
 | 2 | How the dungeon plays (camera, combat, what a run is) | **decided** (Dec 30 2026) |
-| 3 | How day and night connect | **next** |
-| 4 | Which micro games | open, first list below |
+| 3 | How day and night connect | **decided** (Dec 30 2026), demo versions proposed |
+| 4 | Which micro games | **next**, first list below |
 | 5 | Characters and enemies | open, first list below |
 | 6 | Build roadmap | rough order below |
 
@@ -79,13 +79,22 @@ you found. If you push on and get knocked out, you wake up in the lobby with hal
 Proposed for the demo: one exit about halfway through the floor and one after the boss, so there is one clear
 "leave now or risk it" moment each night.
 
-## Step 3: how day and night connect (open)
+## Step 3: how day and night connect (decided Dec 30 2026)
 
-Sharing money alone is a weak link. Some ideas to pick from or replace:
+**Aaron wants all three, on top of sharing money:**
 
-- A good day shift gives you a perk for that night (a guest's tip, a thermos of coffee).
-- Things found in the catacombs solve hotel problems (lost luggage, a missing room key, an antique for the lobby).
-- Ghosts you leave alone at night cause trouble the next day.
+- **A. Good shifts give a night perk.** Do well by day and a guest tips you something for that night.
+- **B. Catacomb finds fix hotel problems.** Bring back lost luggage or a missing key to solve a guest's request.
+- **C. Ghosts you skip haunt the next day.** Ghosts left alone at night prank your micro games.
+
+**Demo versions (proposed), in build order.** Each is the smallest version that still shows the idea:
+
+1. **A:** 2 or 3 perks, such as coffee that makes you faster.
+2. **C:** one prank that works on top of any micro game, such as a ghost covering part of the screen.
+   Building it into the shared frame means no micro game needs its own prank version.
+3. **B:** one lost luggage request. A guest asks by day, the bag is in the catacombs that night, you hand it over next morning.
+
+If the demo drags, cut B first, then C. Both come back after the demo.
 
 ## Step 4: micro games (first list, proposed)
 

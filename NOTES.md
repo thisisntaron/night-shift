@@ -29,6 +29,8 @@ Only move something to "decided" there when Aaron says so.
 - **Dungeon view** (Aaron, Dec 30 2026): angled top down. Walk any direction, characters only face left or right (one rig, flipped).
 - **Dungeon combat** (Aaron, Dec 30 2026): swing hotel gear and dodge roll. No parry in the demo, maybe an upgrade later.
 - **Ending a run** (Aaron, Dec 30 2026): leave through an exit with all your loot, or get knocked out and keep half.
+- **Day and night connection** (Aaron, Dec 30 2026), all three plus shared money: good shifts give a night perk, catacomb finds fix
+  hotel problems, and ghosts you skip prank the next day. Small demo versions are proposed in DESIGN.md.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
@@ -64,7 +66,7 @@ Only move something to "decided" there when Aaron says so.
 - Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
 
 ## Open questions
-- How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
+- Why the hotel has tunnels under it in the story.
 - Target hardware: the Retroid Pocket (landscape) was the plan for Parry the Moon; confirm it still applies.
 
 ## How we work
