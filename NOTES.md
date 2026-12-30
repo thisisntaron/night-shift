@@ -28,6 +28,7 @@ Only move something to "decided" there when Aaron says so.
   3 upgrades, 1 staff hire. Details in DESIGN.md.
 - **Dungeon view** (Aaron, Dec 30 2026): angled top down. Walk any direction, characters only face left or right (one rig, flipped).
 - **Dungeon combat** (Aaron, Dec 30 2026): swing hotel gear and dodge roll. No parry in the demo, maybe an upgrade later.
+- **Ending a run** (Aaron, Dec 30 2026): leave through an exit with all your loot, or get knocked out and keep half.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 

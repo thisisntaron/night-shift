@@ -9,8 +9,8 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 | Step | What we settle | Status |
 |---|---|---|
 | 1 | Demo size | **decided** (Dec 30 2026) |
-| 2 | How the dungeon plays (camera, combat, what a run is) | **next** |
-| 3 | How day and night connect | open |
+| 2 | How the dungeon plays (camera, combat, what a run is) | **decided** (Dec 30 2026) |
+| 3 | How day and night connect | **next** |
 | 4 | Which micro games | open, first list below |
 | 5 | Characters and enemies | open, first list below |
 | 6 | Build roadmap | rough order below |
@@ -53,7 +53,7 @@ These numbers are a starting guess. Playtesting decides.
 **Not in the demo (proposed):** character creator beyond hair and skin color, random special events beyond one ghost prank,
 hotel decorating, more than one staff member, story, online anything.
 
-## Step 2: how the dungeon plays (in progress)
+## Step 2: how the dungeon plays (decided Dec 30 2026)
 
 **View (decided by Aaron, Dec 30 2026): angled top down.** You walk in any direction in a room, but the character only ever
 faces left or right.
@@ -73,7 +73,11 @@ Starting rules to test in gray boxes (proposed):
 - Every enemy shows a clear wind up before it attacks, so getting hit feels like your mistake.
 - One weapon in the demo, the mop. More weapons come after.
 
-**Still to pick:** what ends a run and what you keep when you lose (**next**).
+**Ending a run (decided by Aaron, Dec 30 2026): keep half, or leave early with it all.** Exits let you go home with everything
+you found. If you push on and get knocked out, you wake up in the lobby with half.
+
+Proposed for the demo: one exit about halfway through the floor and one after the boss, so there is one clear
+"leave now or risk it" moment each night.
 
 ## Step 3: how day and night connect (open)
 
