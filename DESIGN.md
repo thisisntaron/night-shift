@@ -53,16 +53,18 @@ These numbers are a starting guess. Playtesting decides.
 **Not in the demo (proposed):** character creator beyond hair and skin color, random special events beyond one ghost prank,
 hotel decorating, more than one staff member, story, online anything.
 
-## Step 2: how the dungeon plays (open)
+## Step 2: how the dungeon plays (in progress)
 
-This matters most, because it decides what art has to be drawn. The current rig faces one way.
+**View (decided by Aaron, Dec 30 2026): angled top down.** You walk in any direction in a room, but the character only ever
+faces left or right.
 
-- **Side view:** run and jump. The rig works as is, flipped left and right. The parry work from the old game could come back.
-- **Angled top down:** walk in every direction in a room, with a character who still only faces left or right.
-  The rig mostly works as is, and it is the classic room by room roguelike feel.
-- **True top down, 4 directions:** needs front, back and side versions of every body, outfit and hairstyle. A lot of extra art.
+What that means for building it:
+- One rig per character, flipped to face the other way. No back or side drawings.
+- No gravity and no jumping, so a room is a floor, walls, obstacles and enemies.
+- Whoever stands lower on the screen draws in front (Godot's Y sort does this).
+- Attacks going up or down need to read clearly without a front or back drawing, so the weapon or effect shows the direction.
 
-Also to pick: the main attack, dodge or parry, what ends a run, and what you keep when you lose.
+**Still to pick:** the main attack and defense (**next**), what ends a run, and what you keep when you lose.
 
 ## Step 3: how day and night connect (open)
 
