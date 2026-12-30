@@ -32,6 +32,8 @@ Only move something to "decided" there when Aaron says so.
 - **Day and night connection** (Aaron, Dec 30 2026), all three plus shared money: good shifts give a night perk, catacomb finds fix
   hotel problems, and ghosts you skip prank the next day. Small demo versions are proposed in DESIGN.md.
 - **Demo micro games** (Aaron, Dec 30 2026): check the ID, fold the towel, room service dash, plunge the toilet, too many bags.
+- **Demo cast** (Aaron, Dec 30 2026): basic ghost, a bat that drops things, a bone pile that rebuilds itself once, the boss is
+  The Guest Who Never Checked Out, and the staff hire is the befriended ghost.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 

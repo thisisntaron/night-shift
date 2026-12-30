@@ -12,8 +12,8 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 | 2 | How the dungeon plays (camera, combat, what a run is) | **decided** (Dec 30 2026) |
 | 3 | How day and night connect | **decided** (Dec 30 2026), demo versions proposed |
 | 4 | Which micro games | **decided** (Dec 30 2026) |
-| 5 | Characters and enemies | **next**, first list below |
-| 6 | Build roadmap | rough order below |
+| 5 | Characters and enemies | **decided** (Dec 30 2026) |
+| 6 | Build roadmap | proposed, waiting for Aaron's OK |
 
 ## The game in short (decided)
 
@@ -116,34 +116,50 @@ Spares for later: answer the phone on the right ring, find the right key on a hu
 **How to build them:** one shared frame handles the timer, the one word instruction, win or lose, and speed. Each micro game
 plugs into it. The frame is the hard part, and every game after the first gets cheaper.
 
-## Step 5: characters and enemies (first list, proposed)
+## Step 5: characters and enemies (decided Dec 30 2026)
 
-Every rigged character costs real drawing time, so the demo reuses rigs wherever it can.
+**Aaron picked** the bat, the bone pile, the boss and the ghost hire. How each one behaves is still a proposal.
 
-| Who | Role | Art cost |
-|---|---|---|
-| The bellhop (you) | the player, day and night | body rig done, outfit in progress |
-| Guests | 3 looks for the front desk and hallways | reuse the bellhop rig with new hair and clothes |
-| The manager | hands you the shift, teaches the game | one drawing with a few expressions, no rig |
-| Befriended ghost | the demo's one staff hire | same art as the basic ghost |
-| Basic ghost | enemy: floats at you | cheap, no legs |
-| Enemy 2 | attacks from range | open |
-| Enemy 3 | slow and tough | open |
-| Boss | end of the floor | open, the biggest single art job |
+| Who | Role | How it works (proposed) | Art |
+|---|---|---|---|
+| The bellhop (you) | player, day and night | | body rig done, outfit in progress |
+| Basic ghost | enemy | floats at you, winds up, lunges | small, no legs |
+| Bat | ranged enemy | hovers out of reach and drops things. A shadow on the floor shows where it will land. It swoops low after a few drops, and that's when you hit it | body plus two wings |
+| Bone pile | slow, tough enemy | walks slowly and hits hard. Falls apart when beaten, then rebuilds itself once unless you whack the pile first | separate bones, so falling apart is easy to animate |
+| The Guest Who Never Checked Out | boss | see below | the biggest art job in the demo |
+| Befriended ghost | the one staff hire | takes one micro game off your plate each day | the basic ghost with a bellhop hat |
+| Guests | front desk and hallways | 3 looks | bellhop rig with new hair and clothes |
+| The manager | teaches the game | short lines at the start of a shift | one drawing, a few expressions, no rig |
 
-## Step 6: build roadmap (rough order, proposed)
+**Boss sketch (proposed):** a guest from long ago, still in a bathrobe, furious about the service. Three attacks to learn:
+throws room service trays, slams a huge suitcase, and rings the bell to call one basic ghost.
+At half health they speed up. When you win, they finally check out.
 
-Each milestone ends with something you can play. Gray boxes first, so we never draw art for an idea that turns out not to be fun.
+**Rough art count for the demo:** 4 new rigs (ghost, bat, bones, boss), 3 guest looks and 1 manager drawing.
 
-1. **Dungeon room, gray boxes.** Move, attack, one enemy, one room. It's the main game and the biggest risk, so it goes first.
-2. **Micro game frame, plus one micro game.**
-3. **The loop.** Day, night, spend money, next day. Ugly is fine. At 3 micro games, this is size A.
-4. **Decision point.** Is it fun? Fix it, change it, or go on.
-5. **Fill it out to the demo size.** The rest of the micro games, enemies, shuffled rooms and the boss.
-6. **Art, sound and feel.** Real drawings replace the boxes.
-7. **Hand it to a few friends** and watch them play without helping.
+## Step 6: build roadmap (proposed)
+
+Two rules. Every milestone ends with something you can play. Gray boxes come first, so we never draw art for an idea
+that turns out not to be fun.
+
+| # | Milestone | What gets built | Done when | Aaron can draw meanwhile |
+|---|---|---|---|---|
+| 1 | One fun room | move, swing, roll, one gray ghost, health | whacking the ghost feels good with no art at all | finish the bellhop outfit, a walk and a mop swing |
+| 2 | One micro game | the shared frame (timer, one word instruction, win or lose, speed) plus the toilet | you can play it five times in a row, getting faster | toilet and plunger |
+| 3 | The ugly loop | lobby, day, night, money, one upgrade, plus the towel and ID games | you can play three days in a row without help from the editor | basic ghost, towel |
+| 4 | **Is it fun?** | nothing new, just play it and have a friend play it | we decide to go on, change it, or cut | sketch the boss |
+| 5 | A real dungeon | 8 shuffled rooms, bat, bone pile, two exits, lose half on a knockout | two runs in a row feel different | bat, bones |
+| 6 | A real day | room service and bags, night perks, 3 upgrades, ghost hire | a good shift changes how you play that night | guests, manager |
+| 7 | The boss | The Guest Who Never Checked Out | you can beat them, but not on the first try | boss rig |
+| 8 | Crossovers | ghost prank first, then the lost luggage request | each one makes somebody laugh | leftovers |
+| 9 | Finish | real art everywhere, sound, title screen, saving, hair and skin color picker | a friend plays start to finish with nobody helping | backgrounds, title art |
+
+**If it drags, cut in this order:** lost luggage, ghost prank, third upgrade, shuffled rooms (use fixed ones), boss half health phase.
+
+**Never cut:** milestone 1 feeling good, and the full loop of day, night, spend, repeat.
 
 ## Other open questions
 
-- Is the Retroid Pocket (landscape, buttons) still the target? It decides whether micro games can use touch or only buttons.
+- Is the Retroid Pocket (landscape, buttons) still the target? It sets the screen shape and whether anything can use touch.
 - Who is this demo for: just Aaron, friends, coworkers, or a public page?
+- Why does the hotel have tunnels under it?
