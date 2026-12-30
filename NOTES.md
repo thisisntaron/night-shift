@@ -27,7 +27,7 @@ Only move something to "decided" there when Aaron says so.
 - **Demo size** (Aaron, Dec 30 2026): 5 micro games, 1 dungeon floor (about 8 shuffled rooms), 3 enemies plus 1 boss,
   3 upgrades, 1 staff hire. Details in DESIGN.md.
 - **Dungeon view** (Aaron, Dec 30 2026): angled top down. Walk any direction, characters only face left or right (one rig, flipped).
-- **Dungeon combat** (Aaron, Dec 30 2026): swing hotel gear and dodge roll. No parry in the demo, maybe an upgrade later.
+- **Dungeon combat** (Aaron, Dec 30 2026): swing hotel gear and dodge roll. The starter weapon, and the only one in the demo, is a broom. No parry in the demo, maybe an upgrade later.
 - **Ending a run** (Aaron, Dec 30 2026): leave through an exit with all your loot, or get knocked out and keep half.
 - **Day and night connection** (Aaron, Dec 30 2026), all three plus shared money: good shifts give a night perk, catacomb finds fix
   hotel problems, and ghosts you skip prank the next day. Small demo versions are proposed in DESIGN.md.

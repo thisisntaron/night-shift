@@ -64,14 +64,14 @@ What that means for building it:
 - Whoever stands lower on the screen draws in front (Godot's Y sort does this).
 - Attacks going up or down need to read clearly without a front or back drawing, so the weapon or effect shows the direction.
 
-**Combat (decided by Aaron, Dec 30 2026): swing and dodge.** You whack things with hotel gear (a mop, a piece of luggage)
+**Combat (decided by Aaron, Dec 30 2026): swing and dodge.** You whack things with hotel gear (a broom, a piece of luggage)
 and roll out of the way. Parry is left out of the demo and could come back later as an upgrade.
 
 Starting rules to test in gray boxes (proposed):
 - Two buttons: swing and roll. Swing goes the way you're moving, or the way you last moved.
 - You can't be hurt during the roll, and there's a short wait before the next one.
 - Every enemy shows a clear wind up before it attacks, so getting hit feels like your mistake.
-- One weapon in the demo, the mop. More weapons come after.
+- One weapon in the demo: the broom, your starter weapon (Aaron, Dec 30 2026). More weapons come after.
 
 **Ending a run (decided by Aaron, Dec 30 2026): keep half, or leave early with it all.** Exits let you go home with everything
 you found. If you push on and get knocked out, you wake up in the lobby with half.
@@ -146,7 +146,7 @@ that turns out not to be fun.
 
 | # | Milestone | What gets built | Done when | Aaron can draw meanwhile |
 |---|---|---|---|---|
-| 1 | One fun room | move, swing, roll, one gray ghost, health | whacking the ghost feels good with no art at all | finish the bellhop outfit, a walk and a mop swing |
+| 1 | One fun room | move, swing, roll, one gray ghost, health | whacking the ghost feels good with no art at all | finish the bellhop outfit, a walk and a broom swing |
 | 2 | One micro game | the shared frame (timer, one word instruction, win or lose, speed) plus the toilet | you can play it five times in a row, getting faster | toilet and plunger |
 | 3 | The ugly loop | lobby, day, night, money, one upgrade, plus the towel and ID games | you can play three days in a row without help from the editor | basic ghost, towel |
 | 4 | **Is it fun?** | nothing new, just play it and have a friend play it | we decide to go on, change it, or cut | sketch the boss |
