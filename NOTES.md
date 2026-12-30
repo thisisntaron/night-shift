@@ -31,6 +31,7 @@ Only move something to "decided" there when Aaron says so.
 - **Ending a run** (Aaron, Dec 30 2026): leave through an exit with all your loot, or get knocked out and keep half.
 - **Day and night connection** (Aaron, Dec 30 2026), all three plus shared money: good shifts give a night perk, catacomb finds fix
   hotel problems, and ghosts you skip prank the next day. Small demo versions are proposed in DESIGN.md.
+- **Demo micro games** (Aaron, Dec 30 2026): check the ID, fold the towel, room service dash, plunge the toilet, too many bags.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 

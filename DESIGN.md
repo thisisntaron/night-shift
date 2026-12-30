@@ -11,8 +11,8 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 | 1 | Demo size | **decided** (Dec 30 2026) |
 | 2 | How the dungeon plays (camera, combat, what a run is) | **decided** (Dec 30 2026) |
 | 3 | How day and night connect | **decided** (Dec 30 2026), demo versions proposed |
-| 4 | Which micro games | **next**, first list below |
-| 5 | Characters and enemies | open, first list below |
+| 4 | Which micro games | **decided** (Dec 30 2026) |
+| 5 | Characters and enemies | **next**, first list below |
 | 6 | Build roadmap | rough order below |
 
 ## The game in short (decided)
@@ -96,20 +96,22 @@ Proposed for the demo: one exit about halfway through the floor and one after th
 
 If the demo drags, cut B first, then C. Both come back after the demo.
 
-## Step 4: micro games (first list, proposed)
+## Step 4: micro games (decided Dec 30 2026)
 
-Each one teaches one new input, so five games means five small coding lessons instead of the same one five times.
+**Aaron picked these five for the demo.** Each uses a different input, so each one is a new small coding lesson.
+How each one plays is still a proposal.
 
-| Micro game | You do | Input | Whose idea |
+| Build order (proposed) | Micro game | You do | Input |
 |---|---|---|---|
-| Check the ID | spot what doesn't match the booking | pick yes or no | Aaron |
-| Fold the towel | follow the folds in order | directions in sequence | Aaron |
-| Room service dash | get the tray to the right door | move and dodge | Aaron |
-| Answer the phone | grab it on the right ring | timing | Claude |
-| Plunge the toilet | mash before it overflows | mashing | Claude |
+| 1 | Plunge the toilet | mash before it overflows | mashing |
+| 2 | Fold the towel | follow the folds in order | directions in sequence |
+| 3 | Check the ID | spot what doesn't match the booking | pick yes or no |
+| 4 | Room service dash | dodge your way to the right door | move and dodge |
+| 5 | Too many bags | keep the stack from tipping | small left and right nudges |
 
-Spares: carry too many bags without tipping, find the right key on the ring, shush the ghost before the guest wakes up.
-Aaron works in a real hotel, so the real annoyances of the job will beat anything on this list.
+The order runs from simplest to build to hardest. All five work with just buttons or a stick.
+
+Spares for later: answer the phone on the right ring, find the right key on a huge ring, shush the ghost before the guest wakes up.
 
 **How to build them:** one shared frame handles the timer, the one word instruction, win or lose, and speed. Each micro game
 plugs into it. The frame is the hard part, and every game after the first gets cheaper.
