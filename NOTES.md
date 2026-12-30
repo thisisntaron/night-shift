@@ -1,8 +1,9 @@
 # Night Shift: project notes
 
 Read this first in any new chat. It holds what the code can't say: direction, decisions, and how we work.
-Keep it short and update it when something important changes. Do NOT update the slide deck or the design doc
-(the design doc is Aaron's roadmap; only touch it when he asks).
+Keep it short and update it when something important changes. Do NOT update the slide deck.
+The Night Shift master plan is [DESIGN.md](DESIGN.md) (started Dec 30 2026 at Aaron's request, filled in step by step with him).
+Only move something to "decided" there when Aaron says so.
 
 ## What this is (decided Dec 19 2026)
 - Working title: **Night Shift** (may be workshopped later).
@@ -23,11 +24,23 @@ Keep it short and update it when something important changes. Do NOT update the 
   (how you want to present yourself), plus hair color and skin color. More bodies and styles unlock as you go.
   Art implication: keep line art and color fills on SEPARATE layers per part, so skin and hair can be tinted in Godot
   (modulate, or a palette swap shader) instead of drawing every color.
+- **Demo size** (Aaron, Dec 30 2026): 5 micro games, 1 dungeon floor (about 8 shuffled rooms), 3 enemies plus 1 boss,
+  3 upgrades, 1 staff hire. Details in DESIGN.md.
+- **Dungeon view** (Aaron, Dec 30 2026): angled top down. Walk any direction, characters only face left or right (one rig, flipped).
+- **Dungeon combat** (Aaron, Dec 30 2026): swing hotel gear and dodge roll. The starter weapon, and the only one in the demo, is a broom. No parry in the demo, maybe an upgrade later.
+- **Ending a run** (Aaron, Dec 30 2026): leave through an exit with all your loot, or get knocked out and keep half.
+- **Day and night connection** (Aaron, Dec 30 2026), all three plus shared money: good shifts give a night perk, catacomb finds fix
+  hotel problems, and ghosts you skip prank the next day. Small demo versions are proposed in DESIGN.md.
+- **Demo micro games** (Aaron, Dec 30 2026): check the ID, fold the towel, room service dash, plunge the toilet, too many bags.
+- **Demo cast** (Aaron, Dec 30 2026): basic ghost, a bat that drops things, a bone pile that rebuilds itself once, the boss is
+  The Guest Who Never Checked Out, and the staff hire is the befriended ghost.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
-## Phase: planning first, no code yet
-- This time we build a strong roadmap BEFORE coding. The roadmap will be a design doc in this repo (not written yet).
+## Phase: building milestone 1 (since Dec 30 2026)
+- The planning phase produced [DESIGN.md](DESIGN.md): demo scope plus a 9 milestone build roadmap, approved by Aaron.
+- Milestone 1 is one gray box dungeon room. **Aaron writes this code** and Claude guides one small step at a time,
+  like the rig. Don't write it for Aaron unless asked.
 - Engine: still Godot 4.7.2, GDScript.
 - Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
@@ -58,8 +71,7 @@ Keep it short and update it when something important changes. Do NOT update the 
 - Mac setup: clone the repo locally (GitHub Desktop is easiest) and open `project.godot` in Godot.
 
 ## Open questions
-- How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
-- First small target: how many micro games and how tiny a dungeon for a first playable.
+- Why the hotel has tunnels under it in the story.
 - Target hardware: the Retroid Pocket (landscape) was the plan for Parry the Moon; confirm it still applies.
 
 ## How we work
