@@ -1,8 +1,9 @@
 # Night Shift: project notes
 
 Read this first in any new chat. It holds what the code can't say: direction, decisions, and how we work.
-Keep it short and update it when something important changes. Do NOT update the slide deck or the design doc
-(the design doc is Aaron's roadmap; only touch it when he asks).
+Keep it short and update it when something important changes. Do NOT update the slide deck.
+The Night Shift master plan is [DESIGN.md](DESIGN.md) (started Dec 30 2026 at Aaron's request, filled in step by step with him).
+Only move something to "decided" there when Aaron says so.
 
 ## What this is (decided Dec 19 2026)
 - Working title: **Night Shift** (may be workshopped later).
@@ -27,7 +28,7 @@ Keep it short and update it when something important changes. Do NOT update the 
 - Hobby project for learning. Shipping is not required. Start small.
 
 ## Phase: planning first, no code yet
-- This time we build a strong roadmap BEFORE coding. The roadmap will be a design doc in this repo (not written yet).
+- This time we build a strong roadmap BEFORE coding. The roadmap is [DESIGN.md](DESIGN.md), in progress.
 - Engine: still Godot 4.7.2, GDScript.
 - Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
@@ -59,7 +60,7 @@ Keep it short and update it when something important changes. Do NOT update the 
 
 ## Open questions
 - How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
-- First small target: how many micro games and how tiny a dungeon for a first playable.
+- First small target: how many micro games and how tiny a dungeon for a first playable (options in DESIGN.md, step 1).
 - Target hardware: the Retroid Pocket (landscape) was the plan for Parry the Moon; confirm it still applies.
 
 ## How we work

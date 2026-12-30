@@ -1,0 +1,120 @@
+# Night Shift: master design doc
+
+The plan we build from. We fill it in one step at a time, and nothing here is locked until Aaron says so.
+
+- **Decided** = Aaron said it.
+- **Proposed** = Claude's suggestion, waiting for a yes, a no, or a better idea.
+- **Open** = nobody has picked yet.
+
+| Step | What we settle | Status |
+|---|---|---|
+| 1 | Demo size | **next** |
+| 2 | How the dungeon plays (camera, combat, what a run is) | open |
+| 3 | How day and night connect | open |
+| 4 | Which micro games | open, first list below |
+| 5 | Characters and enemies | open, first list below |
+| 6 | Build roadmap | rough order below |
+
+## The game in short (decided)
+
+Run a historic, haunted hotel by day through rapid fire micro games. Crawl the catacombs beneath it at night.
+Money from both goes into the hotel: upgrades, staff and cosmetics.
+
+- The dungeon crawler is the main game. The hotel is the downtime.
+- Cozy and silly.
+- You start short staffed with a few rooms. Hiring lets you choose where to focus.
+- Ghosts are dungeon enemies, and they bother guests by day. You can befriend one and it joins the staff.
+- No ending for now. It's a hobby project, so we start small.
+- Hand drawn, cutout rigs, Godot 4.7.2.
+
+## Step 1: demo size
+
+**The question the demo answers (proposed):** is it fun to go day, night, spend money, and want another day?
+Anything that doesn't help answer that waits until after the demo.
+
+| | A. Tiny | B. One good loop (proposed) | C. Big slice |
+|---|---|---|---|
+| Micro games | 3 | 5 | 8 or more |
+| Dungeon | 1 floor, about 5 rooms | 1 floor, about 8 rooms, shuffled each run | 3 floors |
+| Enemies | 2 | 3, plus 1 boss | 6 or more, plus 3 bosses |
+| Things to buy | 1 | 3 upgrades and 1 staff hire | a full shop |
+| Main risk | too thin to tell if the loop is fun | the boss and shuffled rooms take real work | a first game that stalls halfway |
+
+**Why 5 micro games:** at about 5 seconds each, plus a short gap, a day of 10 rounds lasts around a minute.
+With 5 games you see each one about twice a day, and the second one can be faster. With 3 it repeats too soon.
+With 8 or more, most of the work goes into the side of the game that is meant to be the downtime.
+These numbers are a starting guess. Playtesting decides.
+
+**A is not wasted if we pick B.** A is the first milestone on the way to B, so we can stop there if it drags.
+
+**Not in the demo (proposed):** character creator beyond hair and skin color, random special events beyond one ghost prank,
+hotel decorating, more than one staff member, story, online anything.
+
+## Step 2: how the dungeon plays (open)
+
+This matters most, because it decides what art has to be drawn. The current rig faces one way.
+
+- **Side view:** run and jump. The rig works as is, flipped left and right. The parry work from the old game could come back.
+- **Angled top down:** walk in every direction in a room, with a character who still only faces left or right.
+  The rig mostly works as is, and it is the classic room by room roguelike feel.
+- **True top down, 4 directions:** needs front, back and side versions of every body, outfit and hairstyle. A lot of extra art.
+
+Also to pick: the main attack, dodge or parry, what ends a run, and what you keep when you lose.
+
+## Step 3: how day and night connect (open)
+
+Sharing money alone is a weak link. Some ideas to pick from or replace:
+
+- A good day shift gives you a perk for that night (a guest's tip, a thermos of coffee).
+- Things found in the catacombs solve hotel problems (lost luggage, a missing room key, an antique for the lobby).
+- Ghosts you leave alone at night cause trouble the next day.
+
+## Step 4: micro games (first list, proposed)
+
+Each one teaches one new input, so five games means five small coding lessons instead of the same one five times.
+
+| Micro game | You do | Input | Whose idea |
+|---|---|---|---|
+| Check the ID | spot what doesn't match the booking | pick yes or no | Aaron |
+| Fold the towel | follow the folds in order | directions in sequence | Aaron |
+| Room service dash | get the tray to the right door | move and dodge | Aaron |
+| Answer the phone | grab it on the right ring | timing | Claude |
+| Plunge the toilet | mash before it overflows | mashing | Claude |
+
+Spares: carry too many bags without tipping, find the right key on the ring, shush the ghost before the guest wakes up.
+Aaron works in a real hotel, so the real annoyances of the job will beat anything on this list.
+
+**How to build them:** one shared frame handles the timer, the one word instruction, win or lose, and speed. Each micro game
+plugs into it. The frame is the hard part, and every game after the first gets cheaper.
+
+## Step 5: characters and enemies (first list, proposed)
+
+Every rigged character costs real drawing time, so the demo reuses rigs wherever it can.
+
+| Who | Role | Art cost |
+|---|---|---|
+| The bellhop (you) | the player, day and night | body rig done, outfit in progress |
+| Guests | 3 looks for the front desk and hallways | reuse the bellhop rig with new hair and clothes |
+| The manager | hands you the shift, teaches the game | one drawing with a few expressions, no rig |
+| Befriended ghost | the demo's one staff hire | same art as the basic ghost |
+| Basic ghost | enemy: floats at you | cheap, no legs |
+| Enemy 2 | attacks from range | open |
+| Enemy 3 | slow and tough | open |
+| Boss | end of the floor | open, the biggest single art job |
+
+## Step 6: build roadmap (rough order, proposed)
+
+Each milestone ends with something you can play. Gray boxes first, so we never draw art for an idea that turns out not to be fun.
+
+1. **Dungeon room, gray boxes.** Move, attack, one enemy, one room. It's the main game and the biggest risk, so it goes first.
+2. **Micro game frame, plus one micro game.**
+3. **The loop.** Day, night, spend money, next day. Ugly is fine. At 3 micro games, this is size A.
+4. **Decision point.** Is it fun? Fix it, change it, or go on.
+5. **Fill it out to the demo size.** The rest of the micro games, enemies, shuffled rooms and the boss.
+6. **Art, sound and feel.** Real drawings replace the boxes.
+7. **Hand it to a few friends** and watch them play without helping.
+
+## Other open questions
+
+- Is the Retroid Pocket (landscape, buttons) still the target? It decides whether micro games can use touch or only buttons.
+- Who is this demo for: just Aaron, friends, coworkers, or a public page?
