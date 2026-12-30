@@ -64,7 +64,16 @@ What that means for building it:
 - Whoever stands lower on the screen draws in front (Godot's Y sort does this).
 - Attacks going up or down need to read clearly without a front or back drawing, so the weapon or effect shows the direction.
 
-**Still to pick:** the main attack and defense (**next**), what ends a run, and what you keep when you lose.
+**Combat (decided by Aaron, Dec 30 2026): swing and dodge.** You whack things with hotel gear (a mop, a piece of luggage)
+and roll out of the way. Parry is left out of the demo and could come back later as an upgrade.
+
+Starting rules to test in gray boxes (proposed):
+- Two buttons: swing and roll. Swing goes the way you're moving, or the way you last moved.
+- You can't be hurt during the roll, and there's a short wait before the next one.
+- Every enemy shows a clear wind up before it attacks, so getting hit feels like your mistake.
+- One weapon in the demo, the mop. More weapons come after.
+
+**Still to pick:** what ends a run and what you keep when you lose (**next**).
 
 ## Step 3: how day and night connect (open)
 
