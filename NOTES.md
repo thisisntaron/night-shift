@@ -24,6 +24,8 @@ Only move something to "decided" there when Aaron says so.
   (how you want to present yourself), plus hair color and skin color. More bodies and styles unlock as you go.
   Art implication: keep line art and color fills on SEPARATE layers per part, so skin and hair can be tinted in Godot
   (modulate, or a palette swap shader) instead of drawing every color.
+- **Demo size** (Aaron, Dec 30 2026): 5 micro games, 1 dungeon floor (about 8 shuffled rooms), 3 enemies plus 1 boss,
+  3 upgrades, 1 staff hire. Details in DESIGN.md.
 - **No ending** for now: the goal is to make the hotel as nice and cool as possible.
 - Hobby project for learning. Shipping is not required. Start small.
 
@@ -60,7 +62,6 @@ Only move something to "decided" there when Aaron says so.
 
 ## Open questions
 - How day and night feed each other beyond sharing money (why are there tunnels, what crosses over).
-- First small target: how many micro games and how tiny a dungeon for a first playable (options in DESIGN.md, step 1).
 - Target hardware: the Retroid Pocket (landscape) was the plan for Parry the Moon; confirm it still applies.
 
 ## How we work

@@ -8,8 +8,8 @@ The plan we build from. We fill it in one step at a time, and nothing here is lo
 
 | Step | What we settle | Status |
 |---|---|---|
-| 1 | Demo size | **next** |
-| 2 | How the dungeon plays (camera, combat, what a run is) | open |
+| 1 | Demo size | **decided** (Dec 30 2026) |
+| 2 | How the dungeon plays (camera, combat, what a run is) | **next** |
 | 3 | How day and night connect | open |
 | 4 | Which micro games | open, first list below |
 | 5 | Characters and enemies | open, first list below |
@@ -27,12 +27,15 @@ Money from both goes into the hotel: upgrades, staff and cosmetics.
 - No ending for now. It's a hobby project, so we start small.
 - Hand drawn, cutout rigs, Godot 4.7.2.
 
-## Step 1: demo size
+## Step 1: demo size (decided Dec 30 2026)
+
+**Aaron picked B, one good loop:** 5 micro games, 1 dungeon floor with about 8 shuffled rooms, 3 enemies plus 1 boss,
+3 upgrades and 1 staff hire. A is the first milestone on the way there.
 
 **The question the demo answers (proposed):** is it fun to go day, night, spend money, and want another day?
 Anything that doesn't help answer that waits until after the demo.
 
-| | A. Tiny | B. One good loop (proposed) | C. Big slice |
+| | A. Tiny | B. One good loop (picked) | C. Big slice |
 |---|---|---|---|
 | Micro games | 3 | 5 | 8 or more |
 | Dungeon | 1 floor, about 5 rooms | 1 floor, about 8 rooms, shuffled each run | 3 floors |
@@ -45,7 +48,7 @@ With 5 games you see each one about twice a day, and the second one can be faste
 With 8 or more, most of the work goes into the side of the game that is meant to be the downtime.
 These numbers are a starting guess. Playtesting decides.
 
-**A is not wasted if we pick B.** A is the first milestone on the way to B, so we can stop there if it drags.
+**A is not wasted.** It's the first milestone on the way to B, so we can stop there if it drags.
 
 **Not in the demo (proposed):** character creator beyond hair and skin color, random special events beyond one ghost prank,
 hotel decorating, more than one staff member, story, online anything.
