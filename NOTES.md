@@ -5,6 +5,10 @@ Keep it short and update it when something important changes. Do NOT update the 
 The Night Shift master plan is [DESIGN.md](DESIGN.md) (started Dec 30 2026 at Aaron's request, filled in step by step with him).
 Only move something to "decided" there when Aaron says so.
 
+**Notion (since Dec 31 2026):** Aaron's project hub is the private Notion page "Night Shift": to do board, roadmap status, design doc,
+sketchbook (sorted by type) and idea dump. The Notion design doc is the one to keep current; DESIGN.md is the Dec 30 2026 copy it came from.
+Game to dos go on the Notion board. The Todoist project stays as it was until Aaron trusts Notion. This file stays the home for technical notes.
+
 ## What this is (decided Dec 19 2026)
 - Working title: **Night Shift** (may be workshopped later).
 - A cozy, silly game about a historic hotel with catacombs underneath, inspired by the real hotel where Aaron works.
