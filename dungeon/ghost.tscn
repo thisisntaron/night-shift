@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://x8m1v6si2o21"]
+
+[ext_resource type="Script" uid="uid://brwnup1ba7xp0" path="res://dungeon/ghost.gd" id="1_xyaen"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54261"]
+size = Vector2(40, 60)
+
+[node name="Ghost" type="CharacterBody2D" unique_id=989344686]
+collision_layer = 2
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_xyaen")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=997843320]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+color = Color(0.80686986, 0.8068699, 0.80686986, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1214147619]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_54261")

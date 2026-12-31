@@ -5,7 +5,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54261"]
 size = Vector2(36, 20)
 
-[node name="Player" type="CharacterBody2D" unique_id=901223526]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_digsg"]
+size = Vector2(60, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=901223526 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_7an61")
 
@@ -18,3 +21,20 @@ color = Color(0.68514574, 0.6851458, 0.6851457, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255464110]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_54261")
+
+[node name="Broom" type="Area2D" parent="." unique_id=2033785747]
+position = Vector2(0, -25)
+collision_layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="Broom" unique_id=1285437628]
+offset_left = 10.0
+offset_top = -5.0
+offset_right = 80.0
+offset_bottom = 5.0
+color = Color(1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Broom" unique_id=822765637]
+position = Vector2(50, 0)
+shape = SubResource("RectangleShape2D_digsg")
+
+[connection signal="body_entered" from="Broom" to="." method="_on_broom_body_entered"]

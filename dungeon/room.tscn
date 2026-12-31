@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://daeieopxfekvc" path="res://dungeon/player.tscn" id="1_yswo1"]
 [ext_resource type="PackedScene" uid="uid://ckxwvm4trnkyd" path="res://dungeon/crate.tscn" id="2_4oo60"]
+[ext_resource type="PackedScene" uid="uid://x8m1v6si2o21" path="res://dungeon/ghost.tscn" id="3_ts7wd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_digsg"]
 size = Vector2(1152, 40)
@@ -47,3 +48,6 @@ shape = SubResource("RectangleShape2D_7jeox")
 
 [node name="Crate" parent="." unique_id=438410947 instance=ExtResource("2_4oo60")]
 position = Vector2(800, 400)
+
+[node name="Ghost" parent="." unique_id=989344686 instance=ExtResource("3_ts7wd")]
+position = Vector2(198, 499)
