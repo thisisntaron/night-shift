@@ -5,17 +5,23 @@ extends CharacterBody2D
 @export var roll_speed := 700.0
 @export var roll_time := 0.3
 @export var roll_cooldown := 0.4
+@export var health := 3
+@export var safe_time := 1.0
 
 var facing := Vector2.RIGHT
 var swinging:= false
 var rolling := false
 var can_roll := true
+var invincible := false
 
 @onready var broom: Area2D = $Broom
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var health_label: Label = $HealthLabel
 
 func _ready() -> void:
 	broom.hide()
 	broom.monitoring = false
+	health_label.text = str(health)
 
 func _physics_process(_delta: float) -> void:
 	if rolling:
@@ -33,6 +39,9 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("roll") and can_roll and not swinging:
 		roll()
 		
+	if hurtbox.has_overlapping_bodies() and not invincible:
+		hurt()
+	
 func swing() -> void:
 	swinging = true
 	broom.show()
@@ -59,3 +68,16 @@ func roll() -> void:
 	rolling = false
 	await get_tree().create_timer(roll_cooldown).timeout
 	can_roll = true
+
+func hurt() -> void:
+	health -=1
+	health_label.text = str(health)
+	if health <=0:
+		get_tree().reload_current_scene()
+		return
+	invincible = true
+	modulate = Color.RED
+	await get_tree().create_timer(safe_time).timeout
+	modulate = Color.WHITE
+	invincible = false
+	
