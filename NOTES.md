@@ -45,6 +45,9 @@ Game to dos go on the Notion board. The Todoist project stays as it was until Aa
 - The planning phase produced [DESIGN.md](DESIGN.md): demo scope plus a 9 milestone build roadmap, approved by Aaron.
 - Milestone 1 is one gray box dungeon room. **Aaron writes this code** and Claude guides one small step at a time,
   like the rig. Don't write it for Aaron unless asked.
+- Placeholder art (Aaron, Jan 2 2027): Aaron draws simple 2 frame art to replace the gray boxes. It lives in `art/placeholder/`.
+  Player frames are 240 x 256, feet on the bottom edge, facing right (flip in code for left). Use AnimatedSprite2D
+  at scale 0.25 and position (0, -32), which puts the feet on the node's origin.
 - Engine: still Godot 4.7.2, GDScript.
 - Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
