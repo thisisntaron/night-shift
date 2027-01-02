@@ -51,3 +51,9 @@ position = Vector2(800, 400)
 
 [node name="Ghost" parent="." unique_id=989344686 instance=ExtResource("3_ts7wd")]
 position = Vector2(198, 499)
+
+[node name="Ghost2" parent="." unique_id=2049046103 instance=ExtResource("3_ts7wd")]
+position = Vector2(293, 179)
+
+[node name="Ghost3" parent="." unique_id=1532177166 instance=ExtResource("3_ts7wd")]
+position = Vector2(944, 155)

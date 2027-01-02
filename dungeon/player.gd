@@ -1,18 +1,21 @@
 extends CharacterBody2D
 
-@export var speed := 300.0
+@export var speed := 400.0
 @export var swing_time := 0.2
 @export var roll_speed := 700.0
 @export var roll_time := 0.3
 @export var roll_cooldown := 0.4
 @export var health := 3
 @export var safe_time := 1.0
+@export var knockback := 700.0
+@export var knock_time := 0.15
 
 var facing := Vector2.RIGHT
 var swinging:= false
 var rolling := false
 var can_roll := true
 var invincible := false
+var knocked := false
 
 @onready var broom: Area2D = $Broom
 @onready var hurtbox: Area2D = $Hurtbox
@@ -24,7 +27,7 @@ func _ready() -> void:
 	health_label.text = str(health)
 
 func _physics_process(_delta: float) -> void:
-	if rolling:
+	if rolling or knocked:
 		move_and_slide()
 		return
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -77,6 +80,11 @@ func hurt() -> void:
 		return
 	invincible = true
 	modulate = Color.RED
+	var ghost := hurtbox.get_overlapping_bodies()[0]
+	velocity = ghost.global_position.direction_to(global_position) * knockback
+	knocked = true
+	await get_tree().create_timer(knock_time).timeout
+	knocked = false
 	await get_tree().create_timer(safe_time).timeout
 	modulate = Color.WHITE
 	invincible = false
