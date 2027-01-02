@@ -48,6 +48,7 @@ Game to dos go on the Notion board. The Todoist project stays as it was until Aa
 - Placeholder art (Aaron, Jan 2 2027): Aaron draws simple 2 frame art to replace the gray boxes. It lives in `art/placeholder/`.
   Frames are 240 x 256, feet on the bottom edge. The player faces right (flip in code for left). Use a sprite node
   at scale 0.25 and position (0, -32), which puts the feet on the node's origin.
+  `broom.png` is 288 x 96 and points right: a child of Broom at scale 0.25 and position (45, 0) lines it up with the hit shape.
 - Engine: still Godot 4.7.2, GDScript.
 - Art style DECIDED for now (Dec 19 2026): hand drawn (Flash/webcomic look, Aaron's background) with cutout rigs
   (draw body parts once, animate them with Godot's Skeleton2D / bones instead of frame by frame). Aaron is still sketching.
